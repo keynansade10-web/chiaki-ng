@@ -1,0 +1,110 @@
+name: Build chiaki-ng for Android TV
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Release tag to upload the APK to (e.g. v1.10.1). Leave empty to only build an artifact.'
+        required: false
+        type: string
+  push:
+    tags: [ 'v*.*.*' ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-tv-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-android-tv:
+    name: Build Android TV APK
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      # Optional signing secrets. Without them the APK is signed with a throw-away
+      # key so it is still installable (sideload), but not upgradable from other builds.
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: >-
+            platform-tools
+            platforms;android-35
+            build-tools;35.0.0
+            cmake;3.22.1
+            ndk;28.2.13676358
+
+      - name: Install native build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends protobuf-compiler perl python3-protobuf python3-grpc-tools nasm
+
+      - uses: gradle/actions/setup-gradle@v5
+
+      - name: Configure signing
+        working-directory: android
+        run: |
+          KEYSTORE="$RUNNER_TEMP/chiaki.jks"
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$KEYSTORE"
+            STORE_PW="$ANDROID_KEYSTORE_PASSWORD"
+            ALIAS="$ANDROID_KEY_ALIAS"
+            KEY_PW="${ANDROID_KEY_PASSWORD:-$ANDROID_KEYSTORE_PASSWORD}"
+          else
+            echo "::warning::No signing secrets set, signing with a temporary key"
+            STORE_PW=chiakitmp
+            ALIAS=chiaki
+            KEY_PW=chiakitmp
+            keytool -genkeypair -keystore "$KEYSTORE" -storepass "$STORE_PW" -keypass "$KEY_PW" \
+              -alias "$ALIAS" -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=chiaki-ng"
+          fi
+          {
+            echo "chiakiKeystore=$KEYSTORE"
+            echo "chiakiKeystorePW=$STORE_PW"
+            echo "chiakiKeyAlias=$ALIAS"
+            echo "chiakiKeyPW=$KEY_PW"
+          } > local.properties
+
+      - name: Build release APK
+        working-directory: android
+        run: ./gradlew --no-daemon assembleRelease
+
+      - name: Name the APK
+        id: apk
+        run: |
+          VERSION=$(sed -n 's/^set(CHIAKI_VERSION_MAJOR \([0-9]*\))/\1/p' CMakeLists.txt).$(sed -n 's/^set(CHIAKI_VERSION_MINOR \([0-9]*\))/\1/p' CMakeLists.txt).$(sed -n 's/^set(CHIAKI_VERSION_PATCH \([0-9]*\))/\1/p' CMakeLists.txt)
+          SRC=$(ls android/app/build/outputs/apk/release/*.apk | head -n1)
+          DEST="chiaki-ng-android-tv-v${VERSION}.apk"
+          cp "$SRC" "$DEST"
+          echo "file=$DEST" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: chiaki-ng-android-tv
+          path: ${{ steps.apk.outputs.file }}
+
+      - name: Upload APK to the release
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.release_tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag || github.ref_name }}
+          FILE: ${{ steps.apk.outputs.file }}
+        run: |
+          # create the release if the release workflow has not made it yet
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --notes "Android TV build"
+          gh release upload "$TAG" "$FILE" --clobber
