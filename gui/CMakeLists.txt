@@ -33,6 +33,8 @@ set(SOURCE_FILES
 	include/host.h
 	src/host.cpp
 	res/resources.qrc
+	include/jsontranslator.h
+	src/jsontranslator.cpp
 	include/controllermanager.h
 	src/controllermanager.cpp
 	include/psnaccountid.h

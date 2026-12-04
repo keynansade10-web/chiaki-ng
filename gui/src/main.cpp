@@ -19,6 +19,7 @@ int main(int argc, char *argv[]) { return real_main(argc, argv); }
 #include <controllermanager.h>
 #include <discoverymanager.h>
 #include <qmlmainwindow.h>
+#include <jsontranslator.h>
 #include <QApplication>
 #include <QtTypes>
 
@@ -142,6 +143,21 @@ int real_main(int argc, char *argv[])
 	QtWebEngineQuick::initialize();
 #endif
 	QApplication app(argc, argv);
+
+	// Hebrew UI by default. Set CHIAKI_LANGUAGE=en to keep English, or any other
+	// language code (e.g. "he") to pick explicitly.
+	{
+		QString lang = qEnvironmentVariable("CHIAKI_LANGUAGE", "he").toLower();
+		if(lang == "he" || lang == "iw")
+		{
+			JsonTranslator *translator = new JsonTranslator(&app);
+			if(translator->load(":/translations/he.json"))
+			{
+				QCoreApplication::installTranslator(translator);
+				QGuiApplication::setLayoutDirection(Qt::RightToLeft);
+			}
+		}
+	}
 
 #ifdef Q_OS_MACOS
 	QGuiApplication::setWindowIcon(QIcon(":/icons/chiaking_macos.svg"));
