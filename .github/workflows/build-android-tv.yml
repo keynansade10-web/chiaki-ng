@@ -9,6 +9,7 @@ on:
         type: string
   push:
     tags: [ 'v*.*.*' ]
+    branches: [ 'claude/android-tv-workflow' ]
 
 permissions:
   contents: read
