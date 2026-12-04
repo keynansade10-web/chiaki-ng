@@ -36,6 +36,11 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Drop unused third-party Gradle wrappers
+        # oboe's sample apps ship wrapper jars that are not part of this build;
+        # removing them keeps wrapper validation on and passing for what we do build
+        run: find android/app/src/main/cpp/oboe -name gradle-wrapper.jar -delete
+
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
