@@ -195,7 +195,7 @@ export function Room({ state, update, go }) {
   voiceRef.current = voiceMode;
   const nameOf = (id) => participants.find((p) => p.id === id)?.name;
 
-  useEffect(() => { status().then((s) => { setProvider(s.provider); setCaps(s); useServerVoice(s.tts); }).catch(() => {}); }, []);
+  useEffect(() => { status().then((s) => { setProvider(s.provider); setCaps(s); if (!s.voice) useServerVoice(s.tts); }).catch(() => {}); }, []);
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages, busy]);
   useEffect(() => () => { voiceRef.current = false; stopRef.current?.(); voiceProvider.stopSpeaking(); }, []);
 
@@ -219,6 +219,7 @@ export function Room({ state, update, go }) {
       },
       onError: (e) => {
         setListening(false);
+        if (e === "needs-tap") { voiceRef.current = false; setVoiceMode(false); setError("לחצו על ״שיחה קולית״ כדי להמשיך לדבר."); return; }
         if (e === "not-allowed" || e === "service-not-allowed") { setVoiceMode(false); setError("אין הרשאה למיקרופון. אפשר לאשר בהגדרות הדפדפן."); }
       },
     });
@@ -297,6 +298,13 @@ export function Room({ state, update, go }) {
             <button key={p.id} role="radio" aria-checked={speakerId === p.id} className={speakerId === p.id ? "on" : ""} onClick={() => setSpeakerId(p.id)}>{p.name}</button>
           ))}
         </div>
+        {voiceProvider.name === "platform" && voiceProvider.supportsSpeak && (
+          <label className="voice-pick">קול:
+            <select defaultValue="" onChange={(e) => { voiceProvider.voice = e.target.value || undefined; }}>
+              <option value="">ברירת מחדל</option><option value="airy">אוורירי</option><option value="buttery">חמאתי</option><option value="glassy">צלול</option><option value="rounded">עגול</option>
+            </select>
+          </label>
+        )}
         {canVoice && (
           <button className={`voice-btn ${voiceMode ? "on" : ""}`} onClick={toggleVoice} disabled={safetyStop}>
             <span className="mic-ic">🎙</span>{voiceMode ? "סיום שיחה קולית" : "שיחה קולית"}

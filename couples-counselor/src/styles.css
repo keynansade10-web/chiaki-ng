@@ -158,3 +158,4 @@ input:focus,textarea:focus { outline:none; border-color:var(--violet); box-shado
   .stage .speakers > span { display:none; } .voice-btn { padding:12px; }
 }
 @media (min-width:821px) { .shell .top { padding-top:24px; } }
+.voice-pick { display:flex; gap:8px; align-items:center; justify-content:center; font-size:.85em; color:#ffffffb0; } .voice-pick select { background:#ffffff18; color:#fff; border:1px solid #ffffff30; border-radius:999px; padding:6px 12px; font:inherit; } .voice-pick option { color:#000; }

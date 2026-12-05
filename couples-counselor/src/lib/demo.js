@@ -4,9 +4,18 @@ import { detectSafetyRisk, SAFETY_REPLY } from "../../server/safety.js";
 const pick = (g, m, f, o) => (g === "male" ? m : g === "female" ? f : o);
 const clip = (s, n = 90) => { s = (s || "").trim().replace(/\s+/g, " "); return s.length > n ? s.slice(0, n) + "…" : s; };
 
-export const demoStatus = async () => ({ provider: "mock", tts: false, avatar: false, n8n: false, demo: true });
+import { platform, liveChat, liveSummary } from "./platform.js";
+import { usePlatformVoice } from "./voice.js";
+
+export const demoStatus = async () => {
+  const c = await platform();
+  if (c.tts || c.dictation) usePlatformVoice(c);
+  return { provider: c.sample ? "claude" : "mock", tts: false, avatar: false, n8n: false, demo: true, live: !!c.sample, voice: !!(c.tts || c.dictation) };
+};
 
 export async function demoChat(s) {
+  const c = await platform();
+  if (c.sample) return liveChat(c.sample, s);
   await new Promise((r) => setTimeout(r, 900));
   const last = [...s.messages].reverse().find((m) => m.role === "user");
   if (last && detectSafetyRisk(last.content)) return { reply: SAFETY_REPLY, safety: true };
@@ -26,6 +35,8 @@ export async function demoChat(s) {
 }
 
 export async function demoSummary(s) {
+  const c = await platform();
+  if (c.sample) return liveSummary(c.sample, s);
   await new Promise((r) => setTimeout(r, 1200));
   const requests = {};
   for (const p of s.participants) {
