@@ -396,3 +396,48 @@ export function Summary({ state, update, go, deleteAll }) {
 }
 
 export { Shell };
+
+// מצב "וידאו בלבד" (VITE_VIDEO_ONLY=1): אין צ'אט. מדברים עם האווטאר בשיחת וידאו בלבד.
+export function VideoRoom({ state, go, deleteAll }) {
+  const [url, setUrl] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [ended, setEnded] = useState(false);
+  const [avatarOk, setAvatarOk] = useState(true);
+  useEffect(() => { status().then((s) => setAvatarOk(!!s.avatar)).catch(() => {}); }, []);
+  const start = async () => {
+    setBusy(true); setError("");
+    try { setUrl(await startTavusSession(avatarPayload(state))); }
+    catch { setError("לא הצלחתי לפתוח את שיחת הווידאו. נסו שוב בעוד רגע."); }
+    setBusy(false);
+  };
+  if (ended) return (
+    <div className="shell"><main className="page"><section className="card handoff">
+      <Orb size="md" /><h2 className="title">תודה שהייתם כאן</h2>
+      <p className="sub">אם הרגשתם שצריך עוד, כדאי לפנות גם למטפל/ת זוגי/ת אנושי/ת.</p>
+      <Disclaimer />
+      <button className="btn danger" onClick={deleteAll}>מחיקת כל המידע וסיום</button>
+    </section></main></div>
+  );
+  if (url) return (
+    <div className="vfull">
+      <iframe src={url} title="שיחת וידאו עם היועצת" allow="camera; microphone; autoplay; display-capture; fullscreen" />
+      <button className="chip dark vend" onClick={() => { setUrl(""); setEnded(true); }}>סיום השיחה</button>
+    </div>
+  );
+  return (
+    <div className="shell"><main className="page">
+      <section className="card handoff">
+        <Orb size="lg" />
+        <h2 className="title">מוכנים לפגישה</h2>
+        <p className="sub">{state.participants.map((p) => p.name).join(" ו")}, מתיישבים יחד מול המסך. תתבקשו לאשר מצלמה ומיקרופון, והיועצת תפתח את השיחה.</p>
+        <p className="note">לשיחה נשלחים לספק האווטאר (Tavus) פרטי הזוג ותשובות השאלון. אל תתחילו אם זה לא מתאים לכם.</p>
+        {!avatarOk && <div className="alert">שיחת הווידאו לא מוגדרת בשרת (חסרים מפתחות Tavus).</div>}
+        {error && <div className="alert">{error}</div>}
+        <button className="btn primary lg" disabled={busy || !avatarOk} onClick={start}>{busy ? "מתחברים…" : "התחילו שיחת וידאו"}</button>
+      </section>
+      <Disclaimer />
+      <p className="sos">בסכנה או באלימות: <b>ער"ן 1201</b> · <b>משרד הרווחה 118</b> · <b>משטרה 100</b></p>
+    </main></div>
+  );
+}

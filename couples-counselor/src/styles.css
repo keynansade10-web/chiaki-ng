@@ -159,3 +159,4 @@ input:focus,textarea:focus { outline:none; border-color:var(--violet); box-shado
 }
 @media (min-width:821px) { .shell .top { padding-top:24px; } }
 .voice-pick { display:flex; gap:8px; align-items:center; justify-content:center; font-size:.85em; color:#ffffffb0; } .voice-pick select { background:#ffffff18; color:#fff; border:1px solid #ffffff30; border-radius:999px; padding:6px 12px; font:inherit; } .voice-pick option { color:#000; }
+.vfull { position:fixed; inset:0; background:#000; } .vfull iframe { width:100%; height:100%; border:0; } .vend { position:absolute; top:calc(12px + env(safe-area-inset-top)); inset-inline-start:12px; }

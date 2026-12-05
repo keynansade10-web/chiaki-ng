@@ -1,0 +1,12 @@
+# פריסה ב-Render (Blueprint). גרסת "וידאו בלבד". את המפתחות ממלאים בלוח הבקרה של Render.
+services:
+  - type: web
+    name: couples-counselor-video
+    runtime: node
+    buildCommand: npm install && npm run build:video
+    startCommand: npm start
+    envVars:
+      - { key: ANTHROPIC_API_KEY, sync: false }
+      - { key: TAVUS_API_KEY, sync: false }
+      - { key: TAVUS_REPLICA_ID, sync: false }
+      - { key: TAVUS_PERSONA_ID, sync: false }

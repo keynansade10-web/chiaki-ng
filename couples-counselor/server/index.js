@@ -69,6 +69,7 @@ app.post("/api/avatar/session", async (req, res) => {
         replica_id: env.TAVUS_REPLICA_ID,
         ...(env.TAVUS_PERSONA_ID ? { persona_id: env.TAVUS_PERSONA_ID } : {}),
         conversation_name: "couples-counselor",
+        custom_greeting: `שלום ${b.participants.map((p) => p.name).join(" ו")}, אני שמחה שהגעתם. לפני שנתחיל, איך אתם מרגישים להיות כאן היום?`,
         conversational_context: buildSystemPrompt(b),
         properties: { language: "hebrew" },
       }),
