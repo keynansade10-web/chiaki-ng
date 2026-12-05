@@ -1,4 +1,14 @@
-// AvatarProvider: מה מוצג באזור האווטאר. state: 'idle' | 'listening' | 'thinking' | 'speaking'
-// בשלב זה: אנימציית CSS פשוטה (ראו Avatar ב-screens). בהמשך: Tavus / HeyGen דרך אותו ממשק.
+// AvatarProvider: מה מוצג באזור האווטאר.
+//  - css-orb: אנימציית CSS (ברירת מחדל).
+//  - tavus: שיחת וידאו בזמן אמת, נפתחת בתוך iframe. הסשן נוצר בשרת (/api/avatar/session).
 export const avatarProvider = { name: "css-orb", kind: "css" };
-export class VideoAvatarProvider { constructor() { throw new Error("Tavus / HeyGen: טרם חובר"); } }
+
+export async function startTavusSession(payload) {
+  const r = await fetch("/api/avatar/session", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...payload, consentShareWithAvatar: true }),
+  });
+  if (!r.ok) throw new Error("avatar_failed");
+  return (await r.json()).url;
+}

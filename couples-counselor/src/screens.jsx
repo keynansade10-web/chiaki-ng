@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { GENDER_FORMS, RELATIONSHIP_TYPES, questionnaire } from "./lib/model.js";
-import { chat, summarize, status } from "./lib/api.js";
-import { voiceProvider } from "./lib/voice.js";
+import { chat, summarize, status, avatarPayload, sendSummaryToN8n } from "./lib/api.js";
+import { voiceProvider, useServerVoice } from "./lib/voice.js";
+import { startTavusSession } from "./lib/avatar.js";
 
 const Disclaimer = () => (
   <p className="disclaimer">
@@ -122,11 +123,13 @@ export function Room({ state, update, go }) {
   const [speaking, setSpeaking] = useState(false);
   const [error, setError] = useState("");
   const [provider, setProvider] = useState("");
+  const [caps, setCaps] = useState({});
+  const [videoUrl, setVideoUrl] = useState("");
   const stopRef = useRef(null);
   const endRef = useRef(null);
   const nameOf = (id) => participants.find((p) => p.id === id)?.name;
 
-  useEffect(() => { status().then((s) => setProvider(s.provider)).catch(() => {}); }, []);
+  useEffect(() => { status().then((s) => { setProvider(s.provider); setCaps(s); useServerVoice(s.tts); }).catch(() => {}); }, []);
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages, busy]);
   useEffect(() => () => voiceProvider.stopSpeaking(), []);
 
@@ -160,6 +163,13 @@ export function Room({ state, update, go }) {
     });
   };
 
+  const startVideo = async () => {
+    if (!confirm("לשיחת הווידאו נשלחים לספק האווטאר (Tavus) פרטי הזוג ותשובות השאלון. להמשיך?")) return;
+    setError("");
+    try { setVideoUrl(await startTavusSession(avatarPayload(state))); }
+    catch { setError("לא הצלחתי לפתוח שיחת וידאו."); }
+  };
+
   const finish = async () => {
     voiceProvider.stopSpeaking();
     go("summary");
@@ -173,10 +183,17 @@ export function Room({ state, update, go }) {
       <header>
         <Avatar mode={mode} />
         <div className="grow" />
+        {caps.avatar && <button onClick={startVideo}>📹 שיחת וידאו</button>}
         {provider === "mock" && <span className="badge">מצב הדגמה: אין מפתח API</span>}
         <button onClick={finish} disabled={messages.length < 2}>סיום וסיכום</button>
       </header>
 
+      {videoUrl && (
+        <div className="video">
+          <iframe src={videoUrl} title="שיחת וידאו עם היועצת" allow="camera; microphone; autoplay; display-capture" />
+          <button className="small" onClick={() => setVideoUrl("")}>סגירת וידאו</button>
+        </div>
+      )}
       <div className="chat">
         {messages.length === 0 && <p className="note center">בחרו מי מדבר, וכתבו או הקליטו הודעה. היועצת תענה.</p>}
         {messages.map((m, i) => (
@@ -225,6 +242,9 @@ export function Room({ state, update, go }) {
 export function Summary({ state, update, go, deleteAll }) {
   const [data, setData] = useState(state.summary);
   const [err, setErr] = useState(false);
+  const [n8n, setN8n] = useState(false);
+  const [sent, setSent] = useState("");
+  useEffect(() => { status().then((s) => setN8n(!!s.n8n)).catch(() => {}); }, []);
   useEffect(() => {
     if (data) return;
     summarize(state).then((d) => { setData(d); update({ summary: d }); }).catch(() => setErr(true));
@@ -249,6 +269,12 @@ export function Summary({ state, update, go, deleteAll }) {
         </>
       )}
       <Disclaimer />
+      {data && n8n && (
+        <button onClick={() => sendSummaryToN8n({ ...state, summary: data }).then(() => setSent("נשלח")).catch(() => setSent("השליחה נכשלה"))}>
+          שליחת הסיכום ל-n8n (בלי תשובות השאלון)
+        </button>
+      )}
+      {sent && <p className="note">{sent}</p>}
       <div className="row">
         <button onClick={() => go("room")}>חזרה לפגישה</button>
         <button className="danger" onClick={deleteAll}>מחיקת כל המידע וסיום</button>

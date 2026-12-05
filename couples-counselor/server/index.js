@@ -28,7 +28,76 @@ function validSession(b) {
   return b && Array.isArray(b.participants) && b.participants.length >= 1 && b.participants.length <= 6 && Array.isArray(b.messages);
 }
 
-app.get("/api/status", (_req, res) => res.json({ provider: llm.name }));
+const env = process.env;
+const caps = () => ({
+  provider: llm.name,
+  tts: !!(env.ELEVENLABS_API_KEY && env.ELEVENLABS_VOICE_ID),
+  avatar: !!(env.TAVUS_API_KEY && env.TAVUS_REPLICA_ID),
+  n8n: !!env.N8N_WEBHOOK_URL,
+});
+app.get("/api/status", (_req, res) => res.json(caps()));
+
+// קול ריאליסטי: ElevenLabs. המפתח נשאר בשרת; הלקוח מקבל רק אודיו.
+app.post("/api/tts", async (req, res) => {
+  if (!caps().tts) return res.status(501).json({ error: "tts_not_configured" });
+  const text = clip(req.body?.text, 1500).trim();
+  if (!text) return res.status(400).json({ error: "bad_request" });
+  try {
+    const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(env.ELEVENLABS_VOICE_ID)}`, {
+      method: "POST",
+      headers: { "xi-api-key": env.ELEVENLABS_API_KEY, "Content-Type": "application/json", Accept: "audio/mpeg" },
+      body: JSON.stringify({ text, model_id: env.ELEVENLABS_MODEL || "eleven_multilingual_v2" }),
+    });
+    if (!r.ok) throw new Error(`elevenlabs ${r.status}`);
+    res.set("Content-Type", "audio/mpeg").send(Buffer.from(await r.arrayBuffer()));
+  } catch (e) {
+    console.error("tts error:", e.message);
+    res.status(502).json({ error: "tts_failed" });
+  }
+});
+
+// אווטאר וידאו: Tavus (שיחת וידאו בזמן אמת). ההקשר (כולל תשובות השאלון) נשלח לספק רק אם הלקוח אישר במפורש.
+app.post("/api/avatar/session", async (req, res) => {
+  if (!caps().avatar) return res.status(501).json({ error: "avatar_not_configured" });
+  const b = req.body;
+  if (!validSession(b) || b.consentShareWithAvatar !== true) return res.status(400).json({ error: "bad_request" });
+  try {
+    const r = await fetch("https://tavusapi.com/v2/conversations", {
+      method: "POST",
+      headers: { "x-api-key": env.TAVUS_API_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        replica_id: env.TAVUS_REPLICA_ID,
+        ...(env.TAVUS_PERSONA_ID ? { persona_id: env.TAVUS_PERSONA_ID } : {}),
+        conversation_name: "couples-counselor",
+        conversational_context: buildSystemPrompt(b),
+        properties: { language: "hebrew" },
+      }),
+    });
+    if (!r.ok) throw new Error(`tavus ${r.status}`);
+    const d = await r.json();
+    res.json({ url: d.conversation_url });
+  } catch (e) {
+    console.error("avatar error:", e.message);
+    res.status(502).json({ error: "avatar_failed" });
+  }
+});
+
+// n8n: שליחת הסיכום בלבד (בלי תשובות השאלון ובלי תמלול) ל-webhook, רק לפי לחיצה מפורשת.
+app.post("/api/n8n/summary", async (req, res) => {
+  if (!caps().n8n) return res.status(501).json({ error: "n8n_not_configured" });
+  const { participants, summary } = req.body || {};
+  if (!summary) return res.status(400).json({ error: "bad_request" });
+  try {
+    const r = await fetch(env.N8N_WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ participants: (participants || []).map((p) => p.name), summary }),
+    });
+    res.status(r.ok ? 200 : 502).json({ ok: r.ok });
+  } catch {
+    res.status(502).json({ error: "n8n_failed" });
+  }
+});
 
 app.post("/api/chat", async (req, res) => {
   const b = req.body;

@@ -13,3 +13,5 @@ const payload = (s) => ({
 export const chat = (s) => post("/api/chat", payload(s));
 export const summarize = (s) => post("/api/summary", payload(s));
 export const status = () => fetch("/api/status").then((r) => r.json());
+export const avatarPayload = payload;
+export const sendSummaryToN8n = (s) => post("/api/n8n/summary", { participants: s.participants, summary: s.summary });

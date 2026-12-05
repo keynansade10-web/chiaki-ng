@@ -32,7 +32,36 @@ export class WebSpeechVoiceProvider {
   }
 }
 
-// נקודות חיבור עתידיות (בלי חיבור לשירות בשלב זה):
-export class RealtimeVoiceProvider { constructor() { throw new Error("ElevenLabs / OpenAI Realtime / Vapi: טרם חובר"); } }
+// קול ריאליסטי (ElevenLabs דרך /api/tts). זיהוי הדיבור נשאר Web Speech. אם השרת נכשל, חוזרים לקול הדפדפן.
+export class ServerTtsVoiceProvider extends WebSpeechVoiceProvider {
+  name = "elevenlabs";
+  get supportsSpeak() { return true; }
+  audio = null;
+  seq = 0;
+  speak(text, { onEnd } = {}) {
+    this.stopSpeaking();
+    const id = ++this.seq;
+    fetch("/api/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) })
+      .then((r) => { if (!r.ok) throw new Error("tts"); return r.blob(); })
+      .then((blob) => {
+        if (id !== this.seq) return;
+        const a = new Audio(URL.createObjectURL(blob));
+        this.audio = a;
+        a.onended = a.onerror = () => { URL.revokeObjectURL(a.src); onEnd?.(); };
+        return a.play();
+      })
+      .catch(() => { if (id === this.seq) super.speak(text, { onEnd }); });
+  }
+  stopSpeaking() {
+    this.seq++;
+    this.audio?.pause();
+    this.audio = null;
+    super.stopSpeaking();
+  }
+}
 
-export const voiceProvider = new WebSpeechVoiceProvider();
+// עדיין לא ממומש: שיחת קול דו-כיוונית בזמן אמת (OpenAI Realtime / Vapi). דורש WebRTC וחיבור לסשן משותף.
+export const webSpeech = new WebSpeechVoiceProvider();
+export const elevenLabs = new ServerTtsVoiceProvider();
+export let voiceProvider = webSpeech;
+export const useServerVoice = (on) => { voiceProvider = on ? elevenLabs : webSpeech; };
