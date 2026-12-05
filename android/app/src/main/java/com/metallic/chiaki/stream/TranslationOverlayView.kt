@@ -15,7 +15,7 @@ import android.util.AttributeSet
 import android.view.View
 
 /** One translated piece of text, [box] is in the coordinates of the captured frame. */
-data class TranslatedBlock(val box: RectF, val text: String)
+data class TranslatedBlock(val box: RectF, val text: String, val centered: Boolean = false)
 
 /**
  * Draws Hebrew translations on top of the video, each one covering the original text.
@@ -56,7 +56,7 @@ class TranslationOverlayView @JvmOverloads constructor(context: Context, attrs: 
 			if(rect.width() < 8f || rect.height() < 8f)
 				continue
 			canvas.drawRect(rect, backgroundPaint)
-			val layout = fitText(block.text, rect.width() - pad, rect.height() - pad)
+			val layout = fitText(block.text, rect.width() - pad, rect.height() - pad, block.centered)
 			canvas.save()
 			canvas.translate(rect.left + pad / 2, rect.top + maxOf(0f, (rect.height() - layout.height) / 2f))
 			layout.draw(canvas)
@@ -64,24 +64,24 @@ class TranslationOverlayView @JvmOverloads constructor(context: Context, attrs: 
 		}
 	}
 
-	private fun fitText(text: String, width: Float, height: Float): StaticLayout
+	private fun fitText(text: String, width: Float, height: Float, centered: Boolean): StaticLayout
 	{
 		var size = minOf(height, 64f * resources.displayMetrics.density)
 		val minSize = 10f * resources.displayMetrics.density
-		var layout = build(text, width, size)
+		var layout = build(text, width, size, centered)
 		while(layout.height > height && size > minSize)
 		{
 			size *= 0.9f
-			layout = build(text, width, size)
+			layout = build(text, width, size, centered)
 		}
 		return layout
 	}
 
-	private fun build(text: String, width: Float, size: Float): StaticLayout
+	private fun build(text: String, width: Float, size: Float, centered: Boolean): StaticLayout
 	{
 		textPaint.textSize = size
 		return StaticLayout.Builder.obtain(text, 0, text.length, textPaint, maxOf(width.toInt(), 1))
-			.setAlignment(Layout.Alignment.ALIGN_NORMAL)
+			.setAlignment(if(centered) Layout.Alignment.ALIGN_CENTER else Layout.Alignment.ALIGN_NORMAL)
 			.setTextDirection(TextDirectionHeuristics.RTL)
 			.build()
 	}

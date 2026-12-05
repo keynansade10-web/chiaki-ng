@@ -168,7 +168,7 @@ class StreamActivity : AppCompatActivity()
 		viewModel.session.resume()
 		if(Preferences(this).screenTranslationEnabled)
 		{
-			val translator = screenTranslator ?: ScreenTranslator(this, binding.surfaceView, binding.translationOverlay).also { screenTranslator = it }
+			val translator = screenTranslator ?: ScreenTranslator(this, binding.surfaceView, binding.translationOverlay, Preferences(this).screenTranslationFull).also { screenTranslator = it }
 			translator.start()
 		}
 		else

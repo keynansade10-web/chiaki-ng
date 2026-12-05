@@ -93,6 +93,8 @@
     <string name="stream_touchpad_only">משטח מגע בלבד</string>
     <string name="preferences_screen_translation_title">תרגום טקסט שעל המסך לעברית</string>
     <string name="preferences_screen_translation_summary">קורא טקסט שמופיע על מסך המשחק (כתוביות, תפריטים, מפה) ומציג תרגום לעברית מעליו. דורש הורדה חד-פעמית של מודל שפה ומשתמש ביותר כוח עיבוד.</string>
+    <string name="preferences_screen_translation_full_title">תרגום כל המסך</string>
+    <string name="preferences_screen_translation_full_summary">כבוי: רק כתוביות הדיאלוג בתחתית, בשורה אחת נקייה. דלוק: גם תפריטים, מפה והודעות בטלפון (כבד יותר, עלול לגרום לעיכוב).</string>
     <string name="screen_translation_downloading">מוריד מודל תרגום…</string>
     <string name="screen_translation_ready">תרגום המסך פעיל</string>
     <string name="screen_translation_failed">הורדת מודל התרגום נכשלה</string>

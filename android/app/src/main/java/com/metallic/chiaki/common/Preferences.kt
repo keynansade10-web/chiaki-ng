@@ -83,6 +83,11 @@ class Preferences(context: Context)
 		get() = sharedPreferences.getBoolean(screenTranslationEnabledKey, true)
 		set(value) { sharedPreferences.edit().putBoolean(screenTranslationEnabledKey, value).apply() }
 
+	val screenTranslationFullKey get() = resources.getString(R.string.preferences_screen_translation_full_key)
+	var screenTranslationFull
+		get() = sharedPreferences.getBoolean(screenTranslationFullKey, false)
+		set(value) { sharedPreferences.edit().putBoolean(screenTranslationFullKey, value).apply() }
+
 	val rumbleEnabledKey get() = resources.getString(R.string.preferences_rumble_enabled_key)
 	var rumbleEnabled
 		get() = sharedPreferences.getBoolean(rumbleEnabledKey, true)

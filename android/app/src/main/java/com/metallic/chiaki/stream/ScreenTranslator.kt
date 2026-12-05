@@ -26,7 +26,8 @@ import com.metallic.chiaki.R
 class ScreenTranslator(
 	private val context: Context,
 	private val surfaceView: SurfaceView,
-	private val overlay: TranslationOverlayView)
+	private val overlay: TranslationOverlayView,
+	private val fullScreen: Boolean)
 {
 	companion object
 	{
@@ -35,6 +36,9 @@ class ScreenTranslator(
 		private const val MIN_TEXT_LENGTH = 3
 		private const val MIN_CONFIDENCE = 0.75f
 		private const val MIN_WORDS = 2
+		// dialogue subtitles sit in the lower part of the picture
+		private const val SUBTITLE_TOP = 0.60f
+		private const val SUBTITLE_BOTTOM = 0.97f
 		private const val CACHE_SIZE = 400
 	}
 
@@ -143,7 +147,11 @@ class ScreenTranslator(
 
 	private fun recognize(bmp: Bitmap)
 	{
-		recognizer.process(InputImage.fromBitmap(bmp, 0))
+		// in subtitle mode only the lower part of the frame is read: faster, and no HUD noise
+		val top = if(fullScreen) 0 else (bmp.height * SUBTITLE_TOP).toInt()
+		val bottom = if(fullScreen) bmp.height else (bmp.height * SUBTITLE_BOTTOM).toInt()
+		val region = if(fullScreen) bmp else Bitmap.createBitmap(bmp, 0, top, bmp.width, bottom - top)
+		recognizer.process(InputImage.fromBitmap(region, 0))
 			.addOnSuccessListener { text ->
 				val pending = text.textBlocks.mapNotNull { block ->
 					val box = block.boundingBox ?: return@mapNotNull null
@@ -154,11 +162,44 @@ class ScreenTranslator(
 					val confidences = block.lines.map { it.confidence }
 					if(confidences.isNotEmpty() && confidences.average() < MIN_CONFIDENCE)
 						return@mapNotNull null
-					RectF(box) to content
+					RectF(box).apply { offset(0f, top.toFloat()) } to content
 				}
-				translateAll(pending, bmp.width, bmp.height)
+				if(fullScreen)
+					translateAll(pending, bmp.width, bmp.height)
+				else
+					translateSubtitle(pending, bmp.width, bmp.height)
 			}
 			.addOnFailureListener { finishPass(null, bmp.width, bmp.height) }
+	}
+
+	/** Joins everything found in the subtitle area into one line and shows it as a single bar. */
+	private fun translateSubtitle(pending: List<Pair<RectF, String>>, w: Int, h: Int)
+	{
+		if(pending.isEmpty())
+		{
+			finishPass(emptyList(), w, h)
+			return
+		}
+		val sorted = pending.sortedBy { it.first.top }
+		val source = sorted.joinToString(" ") { it.second }
+		val union = RectF(sorted.first().first)
+		sorted.forEach { union.union(it.first) }
+		// the bar is centered and wide enough to cover the original text
+		val barLeft = minOf(union.left, w * 0.15f)
+		val barRight = maxOf(union.right, w * 0.85f)
+		val box = RectF(barLeft, union.top, barRight, union.bottom)
+		val cached = cache[source]
+		if(cached != null)
+		{
+			finishPass(listOf(TranslatedBlock(box, cached, true)), w, h)
+			return
+		}
+		translator.translate(source)
+			.addOnSuccessListener { translated ->
+				cache[source] = translated
+				finishPass(listOf(TranslatedBlock(box, translated, true)), w, h)
+			}
+			.addOnFailureListener { finishPass(null, w, h) }
 	}
 
 	private fun isTranslatable(text: String): Boolean
