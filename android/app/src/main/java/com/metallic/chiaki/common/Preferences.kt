@@ -59,7 +59,9 @@ class Preferences(context: Context)
 
 	private val resources = context.resources
 	// no touch screen on a TV, so the on-screen buttons only get in the way there
-	private val isTelevision = context.packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK)
+	val isTelevision = context.packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK)
+	// a TV is normally on a good connection with a big screen, so start at 1080p there
+	private val tvDefaultResolution get() = if(isTelevision) Resolution.RES_1080P else resolutionDefault
 
 	val discoveryEnabledKey get() = resources.getString(R.string.preferences_discovery_enabled_key)
 	var discoveryEnabled
@@ -108,9 +110,9 @@ class Preferences(context: Context)
 
 	val resolutionKey get() = resources.getString(R.string.preferences_resolution_key)
 	var resolution
-		get() = sharedPreferences.getString(resolutionKey, resolutionDefault.value)?.let { value ->
+		get() = sharedPreferences.getString(resolutionKey, tvDefaultResolution.value)?.let { value ->
 			Resolution.values().firstOrNull { it.value == value }
-		} ?: resolutionDefault
+		} ?: tvDefaultResolution
 		set(value) { sharedPreferences.edit().putString(resolutionKey, value.value).apply() }
 
 	val fpsKey get() = resources.getString(R.string.preferences_fps_key)

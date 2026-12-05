@@ -76,6 +76,13 @@ class StreamActivity : AppCompatActivity()
 		binding = ActivityStreamBinding.inflate(layoutInflater)
 		setContentView(binding.root)
 
+		if(Preferences(this).isTelevision)
+		{
+			// no touch screen on a TV: hide every on-screen button (L3, R2, home, ...)
+			binding.controlsFragment.isGone = true
+			binding.touchpadOnlyFragment.isGone = true
+		}
+
 		WindowCompat.setDecorFitsSystemWindows(window, false)
 		insetsController = WindowCompat.getInsetsController(window, window.decorView)
 		insetsController.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE

@@ -30,9 +30,11 @@ class ScreenTranslator(
 {
 	companion object
 	{
-		private const val INTERVAL_MS = 900L
-		private const val MAX_FRAME_WIDTH = 1280
+		private const val INTERVAL_MS = 1200L
+		private const val MAX_FRAME_WIDTH = 960
 		private const val MIN_TEXT_LENGTH = 3
+		private const val MIN_CONFIDENCE = 0.75f
+		private const val MIN_WORDS = 2
 		private const val CACHE_SIZE = 400
 	}
 
@@ -122,7 +124,7 @@ class ScreenTranslator(
 		val scale = minOf(1f, MAX_FRAME_WIDTH.toFloat() / viewWidth)
 		val w = maxOf((viewWidth * scale).toInt(), 1)
 		val h = maxOf((viewHeight * scale).toInt(), 1)
-		val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+		val bmp = bitmap?.takeIf { it.width == w && it.height == h } ?: Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).also { bitmap = it }
 		busy = true
 		try
 		{
@@ -148,6 +150,10 @@ class ScreenTranslator(
 					val content = block.text.replace('\n', ' ').trim()
 					if(!isTranslatable(content))
 						return@mapNotNull null
+					// skip uncertain reads (street signs, HUD noise): they translate into nonsense
+					val confidences = block.lines.map { it.confidence }
+					if(confidences.isNotEmpty() && confidences.average() < MIN_CONFIDENCE)
+						return@mapNotNull null
 					RectF(box) to content
 				}
 				translateAll(pending, bmp.width, bmp.height)
@@ -159,7 +165,10 @@ class ScreenTranslator(
 	{
 		if(text.length < MIN_TEXT_LENGTH)
 			return false
-		return text.count { it.isLetter() } >= MIN_TEXT_LENGTH
+		if(text.split(Regex("\\s+")).size < MIN_WORDS)
+			return false
+		val letters = text.count { it.isLetter() }
+		return letters >= MIN_TEXT_LENGTH && letters * 2 >= text.length
 	}
 
 	private fun translateAll(pending: List<Pair<RectF, String>>, w: Int, h: Int)
