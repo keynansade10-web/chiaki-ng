@@ -79,8 +79,8 @@ class StreamActivity : AppCompatActivity()
 		if(Preferences(this).isTelevision)
 		{
 			// no touch screen on a TV: hide every on-screen button (L3, R2, home, ...)
-			binding.controlsFragment.isGone = true
-			binding.touchpadOnlyFragment.isGone = true
+			findViewById<View>(R.id.controlsFragment)?.isGone = true
+			findViewById<View>(R.id.touchpadOnlyFragment)?.isGone = true
 		}
 
 		WindowCompat.setDecorFitsSystemWindows(window, false)
