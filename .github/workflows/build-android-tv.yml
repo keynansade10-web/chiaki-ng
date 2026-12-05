@@ -109,7 +109,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REF_TYPE: ${{ github.ref_type }}
-          TAG: ${{ inputs.release_tag || (github.ref_type == 'tag' && github.ref_name) || 'android-tv-test-build' }}
+          TAG: ${{ inputs.release_tag || (github.ref_type == 'tag' && github.ref_name) || 'tv' }}
           FILE: ${{ steps.apk.outputs.file }}
         run: |
           # branch builds go to a rolling pre-release so the APK has a plain download link
@@ -118,3 +118,8 @@ jobs:
           # create the release if the release workflow has not made it yet
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" $FLAGS --title "$TAG" --notes "Android TV build"
           gh release upload "$TAG" "$FILE" --clobber
+          if [ "$REF_TYPE" = branch ]; then
+            # short file name so the download address is easy to type on a TV
+            cp "$FILE" c.apk
+            gh release upload "$TAG" c.apk --clobber
+          fi
