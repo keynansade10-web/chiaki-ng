@@ -132,5 +132,8 @@ dependencies {
 
     implementation libs.oboe
 
+    implementation libs.mlkit.text.recognition
+    implementation libs.mlkit.translate
+
     testImplementation 'junit:junit:4.13.2'
 }

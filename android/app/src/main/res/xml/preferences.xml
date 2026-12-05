@@ -26,6 +26,13 @@
             app:icon="@drawable/ic_rumble" />
 
         <SwitchPreference
+            app:key="@string/preferences_screen_translation_key"
+            app:title="@string/preferences_screen_translation_title"
+            app:summary="@string/preferences_screen_translation_summary"
+            app:defaultValue="true"
+            app:icon="@drawable/ic_gamepad" />
+
+        <SwitchPreference
             app:key="@string/preferences_motion_enabled_key"
             app:title="@string/preferences_motion_enabled_title"
             app:summary="@string/preferences_motion_enabled_summary"

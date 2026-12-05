@@ -54,6 +54,7 @@ class StreamActivity : AppCompatActivity()
 	private lateinit var insetsController: WindowInsetsControllerCompat
 
 	private val uiVisibilityHandler = Handler(Looper.getMainLooper())
+	private var screenTranslator: ScreenTranslator? = null
 
 	override fun onCreate(savedInstanceState: Bundle?)
 	{
@@ -158,17 +159,27 @@ class StreamActivity : AppCompatActivity()
 		super.onResume()
 		hideSystemUI()
 		viewModel.session.resume()
+		if(Preferences(this).screenTranslationEnabled)
+		{
+			val translator = screenTranslator ?: ScreenTranslator(this, binding.surfaceView, binding.translationOverlay).also { screenTranslator = it }
+			translator.start()
+		}
+		else
+			binding.translationOverlay.clear()
 	}
 
 	override fun onPause()
 	{
 		super.onPause()
+		screenTranslator?.stop()
 		viewModel.session.pause()
 	}
 
 	override fun onDestroy()
 	{
 		super.onDestroy()
+		screenTranslator?.release()
+		screenTranslator = null
 		controlsJob?.cancel()
 	}
 
