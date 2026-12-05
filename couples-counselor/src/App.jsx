@@ -15,7 +15,7 @@ export default function App() {
 
   // שמירה מוצפנת רק אם ניתנה הסכמה
   useEffect(() => {
-    if (ready && state.consent) saveState(state);
+    if (ready && state.consent) saveState(state).catch(() => {});
   }, [state, ready]);
 
   const update = (patch) => setState((s) => ({ ...s, ...(typeof patch === "function" ? patch(s) : patch) }));

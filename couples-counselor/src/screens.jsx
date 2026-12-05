@@ -278,7 +278,7 @@ export function Room({ state, update, go }) {
     <div className="room">
       <aside className="stage">
         <div className="stage-top">
-          <span className="live"><i /> {provider === "mock" ? "מצב הדגמה" : "חי"}</span>
+          <span className="live"><i /> {provider === "mock" ? "גרסת הדגמה · לא AI אמיתי" : "חי"}</span>
           <div className="grow" />
           {caps.avatar && <button className="chip" onClick={startVideo}>📹 וידאו</button>}
           <button className="chip" onClick={finish} disabled={messages.length < 2}>סיום וסיכום</button>

@@ -3,7 +3,7 @@
 export class WebSpeechVoiceProvider {
   name = "web-speech";
   get supportsSpeak() { return "speechSynthesis" in window; }
-  get supportsListen() { return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
+  get supportsListen() { if (import.meta.env.VITE_DEMO === "1") return false; return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
 
   speak(text, { onEnd } = {}) {
     if (!this.supportsSpeak) return onEnd?.();
