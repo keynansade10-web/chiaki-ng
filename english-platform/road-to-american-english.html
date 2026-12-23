@@ -1008,7 +1008,23 @@ const play = (t, label = "השמע", r = "") => `<button class="o s" data-say="$
 document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (b) say(b.dataset.say, +b.dataset.r || .95); });
 let ac; const tone = (...f) => { if (d.mute) return; try { ac ??= new AudioContext; f.forEach((x, i) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .1; o.frequency.value = x; o.type = "triangle"; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .22); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .24); }); } catch {} };
 const party = () => { tone(523, 659, 784, 1047); for (let i = 0; i < 46; i++) { const x = document.createElement("i"); x.className = "cf"; x.style.cssText = `left:${Math.random() * 100}%;background:${["#ffc72c", "#e4483a", "#00694a", "#2a8fb0"][i % 4]};animation-delay:${Math.random() * .7}s`; document.body.append(x); setTimeout(() => x.remove(), 3300); } };
-const listen = (ok, no) => { const R = window.SpeechRecognition || window.webkitSpeechRecognition; if (!R) return no("הדפדפן הזה לא מזהה דיבור. אמור בקול והשווה להשמעה, או פתח בכרום."); try { const r = new R; r.lang = "en-US"; r.onresult = e => ok(e.results[0][0].transcript); r.onerror = e => no(e.error == "no-speech" ? "לא שמעתי כלום. נסה שוב, קרוב יותר למיקרופון." : "אין גישה למיקרופון. אשר אותו בדפדפן, או אמור בקול בלי הקלטה."); r.start(); } catch { no("אין גישה למיקרופון כאן."); } };
+// Speech to text. ok(text) once at the end, no(message) on failure, live(text) while the learner is still talking.
+const MIC_ERR = { "no-speech": "לא שמעתי כלום. נסה שוב, קרוב יותר למיקרופון.", "audio-capture": "לא נמצא מיקרופון. בדוק שהוא מחובר ושאף תוכנה אחרת לא תופסת אותו.", network: "זיהוי הדיבור צריך אינטרנט. בדוק את החיבור ונסה שוב.", aborted: "ההקלטה נעצרה. נסה שוב." };
+let rec = null;
+const listen = (ok, no, live = () => {}) => {
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!R) return no("הדפדפן הזה לא מזהה דיבור. פתח את האתר בכרום.");
+  if (rec) { rec.stop(); return; } // a second press ends the recording
+  window.speechSynthesis?.cancel(); C.tts?.stop().catch(() => {}); // so the microphone does not hear the site
+  let text = "", bad = "";
+  try {
+    const x = rec = new R; x.lang = "en-US"; x.interimResults = true;
+    x.onresult = e => { text = [...e.results].map(z => z[0].transcript).join(" ").trim(); live(text); };
+    x.onerror = e => bad = e.error;
+    x.onend = () => { rec = null; if (text) ok(text); else no(MIC_ERR[bad] || (bad ? "המיקרופון חסום. פתח את עמוד המיקרופון ותראה איך מאשרים." : MIC_ERR["no-speech"])); };
+    x.start();
+  } catch { rec = null; no("המיקרופון לא נפתח. נסה שוב."); }
+};
 
 // ---------- pages ----------
 function home() {
@@ -1028,21 +1044,23 @@ function map() {
 }
 function lesson(i) {
   const l = L[i]; if (!l || !isOpen(i)) return void (location.hash = "map");
-  let step = 0, si = 0; const lines = [...l.ex.map(x => x[0]), ...l.talk];
+  let step = 0, si = 0; try { const [a, b] = (sessionStorage.step || "").split(":"); if (+a == i) step = +b || 0; } catch {} const lines = [...l.ex.map(x => x[0]), ...l.talk];
   const steps = [
     () => `<div class="sign"><h2 class="e">${esc(l.city)}</h2><p style="margin:8px auto">${esc(l.title)}</p></div><h2>הרעיון</h2><p>${esc(l.rule)}</p>${l.ex.map(x => `<div class="ex"><div><div class="e">${esc(x[0])}</div>${esc(x[1])}</div>${play(x[0])}</div>`).join("")}`,
     () => `<h1>המילים של השיעור</h1><p>כל מילה מגיעה עם משפט. הקשב, וחזור בקול.</p>${l.words.map(w => { const c = context(l, w[0]); return `<div class="word"><b class="e">${esc(w[0])}</b> <span>(${esc(w[1])})</span><br>${esc(w[2])}${c ? `<div class="e" style="margin-top:6px">${esc(c[0])}</div>${esc(c[1] || "")}` : ""}<div>${play(c ? w[0] + ".\n" + c[0] : w[0])}</div></div>`; }).join("")}`,
     () => `<h1>שומעים שיחה</h1><p>קודם רק הקשב. אחר כך חשוף את הטקסט, ולחץ על שורה כדי לשמוע אותה שוב.</p><div class="row">${play(l.talk.join("\n"), "השמע שיחה")}${play(l.talk.join("\n"), "לאט", .7)}${play(l.talk.join("\n"), "מהר", 1.25)}</div><div class="talk hid nohe" id="tk">${l.talk.map((x, j) => `<button class="${j % 2 ? "me" : ""}" data-say="${esc(x)}"><span class="en">${esc(x)}</span><small>${esc(l.he[j])}</small></button>`).join("")}</div><div class="row"><button class="o s" id="tx">הצג אנגלית</button><button class="o s" id="th">הצג עברית</button></div><h2>ככה אמריקאים מדברים</h2><div class="tip"><p>${esc(l.tip)}</p></div>`,
     () => `<h1>עכשיו אתה</h1><p>הקשב, אמור את המשפט, ובדוק אילו מילים נשמעו ברור.</p><div class="sign"><p class="e q" id="sp" style="text-align:center;margin:auto"></p></div><div class="row"><button class="o" id="hear">השמע</button><button class="yb" id="mic">הקלט אותי</button><button class="o" id="ns">משפט אחר</button></div><div class="fb" id="mo" role="status"></div>`
   ];
+  const keep = v => { try { sessionStorage.step = v; } catch {} };
   const draw = () => {
+    keep(i + ":" + step);
     M.innerHTML = `<div class="w n"><div class="steps" role="img" aria-label="צעד ${step + 1} מתוך 5">${[0, 1, 2, 3, 4].map(k => `<i class="${k <= step ? "on" : ""}"></i>`).join("")}</div>${steps[step]()}<div class="row">${step ? '<button class="o" id="pv">חזרה</button>' : ""}<button id="nx">${["למילים", "לשיחה", "לדיבור", "לתרגול"][step]}</button></div></div>`;
     scrollTo(0, 0);
     if (step) $("#pv").onclick = () => { step--; draw(); };
-    $("#nx").onclick = () => { if (step == 1) { l.words.forEach(w => d.cards[w[0]] ??= { box: 0, due: day() }); save(); } if (step < 3) { step++; draw(); } else practice(l); };
+    $("#nx").onclick = () => { if (step == 1) { l.words.forEach(w => d.cards[w[0]] ??= { box: 0, due: day() }); save(); } if (step < 3) { step++; draw(); } else { keep(""); practice(l); } };
     if (step == 2) { $("#tx").onclick = e => e.target.textContent = $("#tk").classList.toggle("hid") ? "הצג אנגלית" : "הסתר אנגלית"; $("#th").onclick = e => e.target.textContent = $("#tk").classList.toggle("nohe") ? "הצג עברית" : "הסתר עברית"; }
     if (step == 3) { const o = $("#mo"), show = () => { $("#sp").textContent = lines[si % lines.length]; o.textContent = ""; }; show(); $("#ns").onclick = () => { si++; show(); }; $("#hear").onclick = () => say(lines[si % lines.length]);
-      $("#mic").onclick = () => { const want = norm(lines[si % lines.length]).split(" "); o.textContent = "מקשיב לך..."; listen(h => { const g = norm(h).split(" "), ms = want.filter(w => !g.includes(w)); o.innerHTML = `<strong>${Math.round((1 - ms.length / want.length) * 100)}% מהמילים זוהו</strong><br>שמעתי: ${en(h)}<br>${ms.length ? "תרגל שוב: " + en(ms.join(", ")) : "כל המילים נשמעו ברור."}`; if (!ms.length) tone(660, 880); touch(); }, t => o.textContent = t); }; }
+      $("#mic").onclick = () => { const want = norm(lines[si % lines.length]).split(" "); o.textContent = "מקשיב לך..."; listen(h => { const g = norm(h).split(" "), ms = want.filter(w => !g.includes(w)); o.innerHTML = `<strong>${Math.round((1 - ms.length / want.length) * 100)}% מהמילים זוהו</strong><br>שמעתי: ${en(h)}<br>${ms.length ? "תרגל שוב: " + en(ms.join(", ")) : "כל המילים נשמעו ברור."}`; if (!ms.length) tone(660, 880); touch(); }, t => o.innerHTML = esc(t) + '<br><a href="#mic">בדיקת מיקרופון</a>', t => o.textContent = "שומע: " + t); }; }
   };
   draw();
 }
@@ -1126,17 +1144,27 @@ function talk(name, sc) {
   const add = (t, me) => { const x = document.createElement("div"); x.className = me ? "me" : ""; const [e, f] = t.split("תיקון:"); x.textContent = e.trim(); if (f) { const s = document.createElement("small"); s.dir = "auto"; s.textContent = "תיקון: " + f.trim(); x.append(s); } if (!me) { const b = document.createElement("button"); b.className = "o s"; b.textContent = "השמע"; b.dataset.say = e.trim(); b.style.cssText = "display:block;margin-top:8px"; x.append(b); } lg.append(x); x.scrollIntoView({ block: "nearest" }); };
   const ask = async () => { busy = true; r.textContent = "מקליד..."; try { const x = await C.sample(h, { cache: false }); h.push({ role: "assistant", content: x.text }); add(x.text); r.textContent = ""; } catch { r.textContent = "אין תשובה כרגע. לחץ שלח כדי לנסות שוב."; } busy = false; };
   $("#cf").onsubmit = e => { e.preventDefault(); if (busy) return; if (h.at(-1).role == "user") return ask(); const v = $("#ci").value.trim(); if (!v) return; $("#ci").value = ""; h.push({ role: "user", content: v }); add(v, 1); d.xp += 5; touch(h.length > 6 ? "chat" : ""); ask(); };
-  $("#cm").onclick = () => { r.textContent = "מקשיב לך..."; listen(t => { $("#ci").value = t; r.textContent = "בדוק ולחץ שלח."; }, t => r.textContent = t); }; ask();
+  $("#cm").onclick = () => { r.textContent = "מקשיב לך..."; listen(t => { $("#ci").value = t; r.textContent = "בדוק ולחץ שלח."; }, t => r.textContent = t, t => $("#ci").value = t); }; ask();
+}
+
+// ---------- microphone check ----------
+function mic() {
+  const want = "I am ready to speak English";
+  M.innerHTML = `<div class="w n"><h1>בדיקת מיקרופון</h1><p>לחץ על הכפתור. כשכרום שואל, בחר "אפשר", ואז אמור:</p><div class="sign"><p class="e q" style="text-align:center;margin:auto">${want}</p></div><div class="row"><button id="go" class="yb">הפעל מיקרופון</button></div><div class="fb" id="r" role="status"></div><h2>כרום לא שואל, או שחסמת?</h2><ol><li>לחץ על הסמל שמשמאל לכתובת האתר, למעלה.</li><li>ליד "מיקרופון" בחר "אפשר".</li><li>רענן את הדף ולחץ שוב על הכפתור.</li></ol><p>בטלפון, בדוק גם שלכרום יש הרשאת מיקרופון בהגדרות המכשיר.</p><p><small>כדי להפוך דיבור לטקסט, כרום בדרך כלל שולח את הקול לשירות הזיהוי שלו. האתר עצמו לא שומר הקלטות.</small></p><div class="row">${HOME}</div></div>`;
+  const o = $("#r");
+  $("#go").onclick = () => { o.className = "fb"; o.textContent = "מקשיב לך..."; listen(t => { o.className = "fb ok"; o.innerHTML = `<strong>המיקרופון עובד</strong><br>שמעתי: ${en(t)}`; tone(660, 880); }, t => { o.className = "fb no"; o.textContent = t; }, t => o.textContent = "שומע: " + t); };
 }
 
 // ---------- navigation: the browser's Back button works ----------
-const PAGES = { home: ["בית", home], map: ["מפה", map], words: ["מילים", cards], mistakes: ["טעויות", miss], chat: ["שיחה", chat], test: ["מבחן רמה", place] };
+const PAGES = { home: ["בית", home], map: ["מפה", map], words: ["מילים", cards], mistakes: ["טעויות", miss], chat: ["שיחה", chat], test: ["מבחן רמה", place], mic: ["מיקרופון", mic] };
 const nav = document.getElementById("n"); nav.innerHTML = Object.entries(PAGES).map(([k, v]) => `<a href="#${k}">${v[0]}</a>`).join("");
 const route = () => { const [p, x] = location.hash.slice(1).split("-"); stopB.hidden || stopB.click(); nav.querySelectorAll("a").forEach(a => a.toggleAttribute("aria-current", a.hash == "#" + (PAGES[p] ? p : x ? "map" : "home"))); scrollTo(0, 0); p == "lesson" ? lesson(+x) : p == "final" && x >= 1 && x <= 7 ? final(+x) : (PAGES[p] || PAGES.home)[1](); };
 addEventListener("hashchange", route);
 document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (a && a.hash == location.hash) { e.preventDefault(); route(); } });
 const snd = document.getElementById("snd"), sl = () => snd.textContent = d.mute ? "צלילים כבויים" : "צלילים פועלים"; sl(); snd.onclick = () => { d.mute = d.mute ? 0 : 1; sl(); save(); tone(660); };
 route();
+// On its own web address the site can be installed as an app from Chrome's menu.
+if (/\.github\.io$/.test(location.hostname)) { const k = document.createElement("link"); k.rel = "manifest"; k.href = "app.webmanifest"; document.head.append(k); }
 use("sample").then(x => { C.sample = x; if (x && location.hash == "#chat" && !$("#cf")) chat(); });
 use("tts").then(x => { C.tts = x; x?.onState(e => stopB.hidden = e.state == "idle"); });
 Promise.all([use("db"), use("user")]).then(async ([b, u]) => { if (!b || !u) return; const ref = b.doc("data/users/" + await u.id() + "/progress"), s = await ref.get(); if (s.metadata?.fromCache) return; if (s.exists) { const c = JSON.parse(s.data().json); if (c.ts > (d.ts || 0)) { d = { ...d, ...c }; put(); sl(); if (/^#?(home|map)?$/.test(location.hash)) route(); } } cloud = ref; if (d.ts) save(); }).catch(() => {});
