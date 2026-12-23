@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Road to American English</title>
+<meta name="claude:search" content="American English course for Hebrew speakers, drawn as an illustrated road trip from Boston to Honolulu. Learners take a placement test, step through 41 lessons, collect city stamps, review flashcards, fix mistakes and chat with AI.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1f1a);--ink:light-dark(#10231c,#eef6f1);--soft:light-dark(#e9f3ee,#18332a);--mute:light-dark(#44574f,#a9beb5);--g:#00694a;--line:light-dark(#00694a,#3fae86);--y:#ffc72c;--r:#e4483a;--ok:light-dark(#00694a,#7fe0b4);--no:light-dark(#b3261e,#ff9f95)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Overpass,Rubik,Arial,sans-serif;overflow-x:clip}
+header{background:var(--g);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;padding:8px max(16px,calc(50vw - 560px));border-bottom:3px solid var(--y)}
+header b{font-size:20px;font-weight:800;margin-inline-end:auto}
+header nav{display:flex;flex-wrap:wrap}
+header a{color:#fff;text-decoration:none;font-weight:600;padding:10px 11px;min-height:44px;border-radius:8px}
+header a:hover{background:#ffffff26}header a[aria-current]{background:var(--y);color:#10231c}
+#snd{background:none;border:2px solid #ffffff80;color:#fff;padding:2px 12px;font-size:14px;box-shadow:none}
+main{display:block;min-height:70vh}
+.w{max-width:1120px;margin:auto;padding:22px 16px 50px}.n{max-width:720px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.08;font-weight:800;margin:0 0 12px;text-wrap:balance}h2{font-size:25px;line-height:1.2;margin:30px 0 10px}p{margin:8px 0;max-width:66ch}
+button,.btn{font:inherit;font-weight:700;min-height:48px;border:0;border-radius:12px;padding:9px 20px;background:var(--g);color:#fff;cursor:pointer;box-shadow:0 4px 0 #00402d;text-decoration:none;display:inline-block;transition:transform .08s}
+button:active,.btn:active{transform:translateY(3px);box-shadow:none}
+.o{background:var(--bg);color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}.yb{background:var(--y);color:#10231c;box-shadow:0 4px 0 #b78300}
+button:disabled{opacity:.4;cursor:default}:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+.s{min-height:44px;padding:5px 14px;font-size:15px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.e{direction:ltr;unicode-bidi:isolate}div.e,p.e{text-align:left}
+input{font:inherit;width:100%;min-height:52px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin-bottom:12px}
+.hero{position:relative;overflow:hidden;color:#10231c}.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero>div{position:relative;max-width:1120px;margin:auto;padding:34px 16px 230px;min-height:min(74vh,580px)}.hero p{font-size:19px;font-weight:500}
+.hero.sm>div{min-height:0;padding:20px 16px 130px}.hero.sm h2{margin:0;font-size:30px}
+.car{animation:bob .7s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-3px)}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:10px 44px}
+.todo{list-style:none;padding:0;margin:0}.todo a{display:flex;gap:12px;align-items:center;padding:13px 4px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--soft);font-weight:600}.todo a:hover{background:var(--soft)}
+.todo i{flex:none;width:28px;height:28px;border:3px solid var(--line);border-radius:50%;display:grid;place-items:center;font-style:normal;color:#10231c}.todo .d i{background:var(--y);border-color:var(--y)}.todo small{display:block;font-size:14px;font-weight:400;color:var(--mute)}
+.nums{display:flex;flex-wrap:wrap;gap:8px 32px;margin:12px 0}.nums b{display:block;font-size:40px;line-height:1.1;font-weight:800}
+.bar{height:16px;background:var(--soft);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--y);border-radius:9px;transition:width .4s}
+.road{list-style:none;margin:0;padding:8px 0;position:relative}.road::before{content:"";position:absolute;inset-block:0;inset-inline-start:33px;border-inline-start:6px dashed var(--y)}
+.road a,.road span.stop{display:flex;align-items:center;gap:16px;padding:8px 0;color:var(--ink);text-decoration:none;position:relative}
+.road a:hover b{text-decoration:underline}.road .lock{color:var(--mute)}.road b{display:block;font-size:19px}
+.st{flex:none;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--bg);border:4px solid var(--line);font-weight:800;font-size:22px}
+.st.done{background:var(--c);color:#fff;border:4px double #fff;box-shadow:0 0 0 3px var(--c);transform:rotate(-9deg);font-size:13px;line-height:1.1}.st.now{background:var(--y);color:#10231c;border-color:var(--ink)}
+.lock .st{border-style:dashed;border-color:var(--mute)}
+.steps{display:flex;gap:6px;margin:0 0 20px}.steps i{flex:1;height:8px;border-radius:5px;background:var(--soft)}.steps .on{background:var(--y)}
+.ex{padding:12px 0;border-bottom:1px solid var(--soft);display:flex;gap:14px;align-items:center;justify-content:space-between}.ex .e{font-size:20px;font-weight:700}
+.word{padding:14px 0;border-bottom:1px solid var(--soft)}.word b.e{font-size:25px}
+.tip{background:var(--y);color:#10231c;border-radius:14px;padding:18px 20px}.tip p{margin:0;font-size:18px}
+.sign{background:var(--g);color:#fff;border-radius:16px;border:3px solid #fff;outline:3px solid var(--g);padding:26px 22px;margin:18px 4px;text-align:center}.sign h2{margin:0;font-size:30px}
+.talk{direction:ltr;display:grid;gap:10px;margin:14px 0}.talk>*{max-width:84%;justify-self:start;text-align:left;background:var(--soft);color:var(--ink);border-radius:18px 18px 18px 4px;padding:11px 16px;font-weight:500;box-shadow:none;white-space:pre-wrap}.talk>.me{justify-self:end;background:var(--g);color:#fff;border-radius:18px 18px 4px 18px}.talk small{display:block;direction:rtl;text-align:right;font-size:14px;opacity:.9;font-weight:400}
+.hid .en{filter:blur(7px)}.nohe small{display:none}
+.opts{display:grid;gap:12px;margin:18px 0}.opts button{text-align:start}.q{font-size:26px;font-weight:700;line-height:1.35}
+.build{min-height:62px;border-bottom:3px dashed var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:6px 0;margin-bottom:16px}
+.fb{border-radius:14px;padding:16px 20px;margin-top:16px;background:var(--soft)}.fb:empty{display:none}.fb.ok{border:3px solid var(--ok)}.fb.no{border:3px solid var(--no)}.fb strong{font-size:22px}
+.flash{perspective:900px;text-align:center}.flash>div{background:var(--soft);border-radius:20px;padding:34px 20px;min-height:250px;display:grid;place-content:center;justify-items:center;gap:8px}.flash p{margin:auto}.flash b.e{font-size:32px}
+.stamp{width:190px;height:190px;border-radius:50%;margin:20px auto;display:grid;place-content:center;text-align:center;background:var(--c);color:#fff;border:7px double #fff;box-shadow:0 0 0 6px var(--c);font-weight:800;font-size:25px;line-height:1.15;transform:rotate(-9deg);animation:st .45s cubic-bezier(.2,1.6,.5,1)}@keyframes st{from{transform:rotate(20deg) scale(2.4);opacity:0}}
+.cf{position:fixed;top:-20px;width:11px;height:16px;z-index:9;pointer-events:none;animation:fall 2.4s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+#stop{position:fixed;bottom:16px;inset-inline-start:16px;z-index:8;background:var(--r);box-shadow:0 4px 0 #8f2219}#stop[hidden]{display:none}
+@media(max-width:640px){header{gap:0}header nav{order:3;width:100%;justify-content:space-between}header a{padding:10px 7px;font-size:15px}.hero>div{padding-bottom:200px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cf{display:none}}
+.plate{display:inline-block;background:var(--g);color:#fff;border:3px solid #fff;outline:3px solid var(--g);border-radius:12px;padding:10px 20px;margin:3px}.plate p{margin:2px 0 0;font-size:16px}.hero.sm>div{padding-bottom:150px}
+</style></head><body>
+<header><b class="e">Road to American English</b><button id="snd"></button><nav id="n"></nav></header>
+<main id="m"></main><button id="stop" hidden>עצור השמעה</button>
+<script>
+// Lesson text. "#stage|city|title|explanation", "=" example, "+" word|pronunciation|meaning, "!" American tip,
+// ">" dialogue line, "c" choice: prompt|answer|why|wrong;wrong, "b" build and "t" translate: Hebrew|English / alternative|why, "l" dictation|why, "~" homework.
+// Progress is stored by position: add new lessons at the END of this file.
+const LESSONS_TEXT = String.raw`
+#1|New York|Present Simple: החיים שלך|הרגלים ועובדות: פועל בסיס. עם he/she/it מוסיפים s. שאלה: Do/Does. שלילה: don't/doesn't, ואז הפועל בלי s.
+=I work with computers.|אני עובד עם מחשבים.
+=She doesn't live here.|היא לא גרה כאן.
++hang out|הֶנג אָאוט|לבלות
++usually|יוּז'וּאָלי|בדרך כלל
++neighborhood|נֵייבֶּרהוּד|שכונה
+!What do you do? = במה אתה עובד. נשמע בדיבור: Whaddaya do?
+>Hey, I'm Mike. What do you do?
+>I work with computers. How about you?
+>I'm a nurse. I live in this neighborhood.
+c She ___ in Brooklyn.|lives|she מקבלת s|live;living
+b איפה אתה גר?|Where do you live?|מילת שאלה + do + נושא + פועל
+t הוא לא עובד כאן|He doesn't work here|אחרי doesn't הפועל בלי s
+l I usually hang out with my friends.|usually לפני הפועל
+c ___ he like pizza?|Does|he מקבל Does|Do;Is
+~כתוב 5 משפטים על היום שלך ואמור אותם בקול.
+#1|Philadelphia|Present Continuous: מה קורה עכשיו|am/is/are + פועל עם ing: דבר שקורה עכשיו או תוכנית קרובה. פועלי מצב כמו know, want, like נשארים בדרך כלל ב-Simple.
+=I'm looking for my phone.|אני מחפש את הטלפון שלי.
+=We're meeting tonight.|אנחנו נפגשים הערב.
++look for|לוּק פוֹר|לחפש
++right now|רַייט נָאוּ|ממש עכשיו
++be on my way|אוֹן מַיי וֵויי|להיות בדרך
+!What's up? הוא ברכה חברית. עונים: Not much, you?
+>What are you doing right now?
+>I'm on my way. Are you waiting?
+>Yeah, I'm looking for a table.
+c I ___ waiting for you.|am|I + am|is;do
+b מה אתה עושה עכשיו?|What are you doing right now?|are לפני הנושא
+t אני מחפש את המפתחות שלי|I'm looking for my keys|look for = לחפש
+l I'm on my way.|בדיבור נשמע מחובר: onmyway
+c I ___ the answer.|know|know הוא פועל מצב|am knowing;knowing
+~תאר בקול במשך דקה מה קורה סביבך.
+#1|Chicago|Past Simple: מה עשית|עבר שהסתיים: ed או צורה מיוחדת (go/went, see/saw). שאלה ושלילה: did/didn't + פועל בסיס.
+=I went to a party.|הלכתי למסיבה.
+=I didn't see your text.|לא ראיתי את ההודעה שלך.
++text|טֶקסט|הודעה
++last night|לַאסט נַייט|אתמול בלילה
++have a blast|הֶב אַ בְּלַאסט|ליהנות מאוד
+!How was your weekend? שאלת small talk נפוצה ביום שני. didja = did you.
+>How was your weekend?
+>I went to a party. I had a blast!
+>Nice! Did you meet anyone?
+c We ___ a movie last night.|saw|see הופך ל-saw|see;seen
+b מה עשית אתמול בלילה?|What did you do last night?|did + פועל בסיס
+t לא הלכתי לעבודה אתמול|I didn't go to work yesterday|אחרי didn't בא go, לא went
+l Did you have fun last night?|did you נשמע didja
+c Did you ___ him?|call|אחרי did פועל בסיס|called;calling
+~ספר בקול על סוף השבוע שלך ב-5 משפטים.
+#1|Denver|עתיד: gonna ו-will|going to: תוכנית. will: החלטה ברגע זה או הבטחה. gonna בדיבור בלבד ולפני פועל; במייל רשמי כותבים going to.
+=I'm gonna move to the US.|אני הולך לעבור לארה"ב.
+=I'll help you.|אני אעזור לך.
++gonna|גָאנָה|הולך ל-
++wanna|ווֹנָה|רוצה ל-
++figure out|פִיגיֶר אָאוט|להבין, למצוא פתרון
+!I'm down = אני בעניין. מתאים לחברים, לא למייל לבוס.
+>You wanna grab food tonight?
+>I'm down. What time?
+>I'll text you at six.
+c The phone is ringing. I ___ get it!|will|החלטה ברגע זה|did;am
+b מה אתה הולך לעשות מחר?|What are you going to do tomorrow?|are + you + going to
+t אני הולך לקנות מחשב חדש|I'm going to buy a new computer / I'm gonna buy a new computer|am + going to + פועל
+l I'm gonna figure it out.|going to מתקצר ל-gonna
+c במייל רשמי כותבים:|I am going to attend.|gonna לא רשמי|I'm gonna attend.;I gonna attend.
+~אמור 5 תוכניות לשנה הקרובה עם gonna.
+#2|Las Vegas|הזמנת אוכל וקניות|Can I get ופשוט I'll have הן הדרכים הטבעיות להזמין. I want נשמע ישיר מדי.
+=Can I get a coffee, please?|אפשר קפה בבקשה?
+=I'm just looking, thanks.|אני רק מסתכל, תודה.
++check|צֶ'ק|חשבון במסעדה
++to go|טוּ גוֹאוּ|לקחת
++receipt|רִיסִיט|קבלה
+!For here or to go? נאמר מהר מאוד. במסעדה עם מלצר נהוג להשאיר טיפ, לרוב כ-18 עד 20 אחוז.
+>Hi, what can I get you?
+>Can I get a burger, please?
+>For here or to go?
+>To go, thanks.
+c הדרך הטבעית להזמין:|Can I get a coffee?|מנומס וטבעי|Give me coffee.;I want coffee now.
+b אפשר לקבל את החשבון בבקשה?|Can we get the check please?|check = חשבון
+t אני רק מסתכל, תודה|I'm just looking thanks / I'm just looking thank you|just = רק
+l For here or to go?|or נשמע er
+c The p in 'receipt' is ___.|silent|לא מבטאים את ה-p|loud
+~שחק בקול את שני הצדדים בהזמנה במסעדה.
+#5|San Francisco|לדבר על טכנולוגיה ו-AI|מסבירים פרויקט פשוט: I'm building... It helps people... It runs on... כך מתחילה שיחה עם מפתחים.
+=I'm building an app that uses AI.|אני בונה אפליקציה שמשתמשת ב-AI.
+=The server is down.|השרת נפל.
++server|סֶרוֶור|שרת
++set up|סֶט אַפּ|להקים, להגדיר
++bug|בַּאג|תקלה בקוד
+!The server went down = השרת הפסיק לעבוד. It's kinda slow = הוא קצת איטי.
+>What are you working on?
+>I'm building an AI app.
+>Cool! What does it do?
+>It helps people learn English.
+c The site doesn't work. The server is ___.|down|down = לא פעיל|under;low
+b על מה אתה עובד?|What are you working on?|work on, המילה on בסוף
+t אני צריך להגדיר את השרת|I need to set up the server / I need to set the server up|set up = להגדיר
+l It helps people learn English.|helps עם s
+c It ___ on a cloud server.|runs|it מקבל s|run;running
+~הסבר בקול פרויקט שלך במשך דקה.
+#1|Boston|To be, there is וסדר המשפט|באנגלית חייבים נושא ופועל: "קר" הוא It's cold. יש = there is ליחיד, there are לרבים. שאלה: הופכים את הסדר, Are you ready?
+=It's cold today.|קר היום.
+=There are two bedrooms.|יש שני חדרי שינה.
+=Is there a bank near here?|יש בנק קרוב לכאן?
++near|נִיר|קרוב ל-
++ready|רֶדִי|מוכן
++a couple of|אַ קָאפֶּל אוֹב|כמה, שניים
++actually|אַקְצ'וּאָלִי|בעצם, למעשה
+!actually הוא "בעצם" ולא "עכשיו". There's a couple of things נפוץ בדיבור, אף שלפי הספר כותבים There are.
+>Is there a coffee shop near here?
+>Yeah, there are a couple of places on this street.
+>Are they open now?
+>Actually, it's Sunday. They're closed.
+c ___ cold in here.|It's|חייבים נושא|Is;There
+c There ___ three people outside.|are|רבים|is;be
+b יש בנק קרוב לכאן?|Is there a bank near here?|Is לפני there
+t אני לא מוכן|I'm not ready|שלילה של am היא am not
+l There are a couple of places on this street.|a couple of נשמע a coupla
+~תאר את החדר שלך ב-6 משפטים עם there is ו-there are.
+#1|Washington|שאלות וזמנים ביחד|בוחרים זמן לפי המשמעות: הרגל I work, עכשיו I'm working, אתמול I worked, תוכנית I'm going to work. מילת השאלה תמיד ראשונה.
+=How often do you work out?|כל כמה זמן אתה מתאמן?
+=How long did it take?|כמה זמן זה לקח?
+=Who told you that?|מי אמר לך את זה?
++how often|הָאוּ אוֹפֶן|כל כמה זמן
++work out|ווֹרק אָאוּט|להתאמן
++take|טֵייק|לקחת, גם לזמן
++every other day|אֶבְרִי אָדֶ'ר דֵיי|יום כן יום לא
+!כש-who הוא הנושא אין did: Who called? ולא Who did call?
+>Do you work out?
+>Yeah, every other day. I'm going to the gym now, actually.
+>How long does it take to get there?
+>Like ten minutes. Wanna come?
+c Who ___ you that?|told|who הוא הנושא ולכן אין did|did tell;tell
+c Look! It ___.|is raining|קורה עכשיו|rains;rained
+b כמה זמן זה לקח?|How long did it take?|did ואז take
+t כל כמה זמן אתה מתאמן?|How often do you work out|How often + do
+l I'm going to the gym now.|תוכנית או פעולה עכשיו
+~כתוב 8 שאלות לחבר חדש, שתיים בכל זמן.
+#2|Miami|להציג את עצמך טבעי|לא צריך נאום. שם, מאיפה, מה אתה עושה, ושאלה חזרה. I'm from Israel ולא I from Israel.
+=Hey, I'm Keynan. Nice to meet you.|היי, אני קינן. נעים להכיר.
+=I'm originally from Israel.|אני במקור מישראל.
+=I'm really into tech.|אני ממש בעניין של טכנולוגיה.
++originally|אוֹרִיגִ'ינָלִי|במקור
++be into|בִּי אִינטוּ|להיות בעניין של
++move here|מוּב הִיר|לעבור לכאן
++how about you|הָאוּ אַבָּאוּט יוּ|ומה איתך
+!Nice to meet you רק בפעם הראשונה. אחר כך Good to see you.
+>Hey, I don't think we've met. I'm Sarah.
+>Hi, I'm Keynan. Nice to meet you.
+>Where are you from?
+>I'm originally from Israel. I just moved here. How about you?
+c פגשת מישהו בפעם השנייה. אומרים:|Good to see you|meet רק בפעם הראשונה|Nice to meet you
+c I'm really ___ music.|into|be into = בעניין של|in;on
+b אני במקור מישראל|I'm originally from Israel|originally אחרי am
+t אני ממש בעניין של טכנולוגיה|I'm really into tech / I'm really into technology|be into
+l I don't think we've met.|we've נשמע חלש מאוד
+~הקלט הצגה עצמית של 30 שניות, שלוש פעמים, בלי לקרוא.
+#2|Atlanta|משפחה וחברים|have לקרובים: I have two brothers. לתיאור אדם: What's he like? שואל על אופי, ו-What does he look like? על מראה.
+=I have an older brother.|יש לי אח גדול.
+=What's she like?|איך היא, מה האופי שלה?
+=We grew up together.|גדלנו יחד.
++grow up|גְרוֹאוּ אַפּ|לגדול, להתבגר
++get along|גֶט אַלוֹנג|להסתדר עם
++close|קְלוֹאוּס|קרוב רגשית
++roommate|רוּמֵייט|שותף לדירה
+!close התואר נשמע עם s, ו-close לסגור נשמע עם z.
+>Do you have any brothers or sisters?
+>Yeah, I have an older brother. We're really close.
+>What's he like?
+>He's super funny. We get along great.
+c לשאול על אופי:|What's he like?|like כאן אינו לאהוב|What does he look like?;What does he like?
+c I ___ up in Israel.|grew|עבר של grow|grow;grown
+b אנחנו מסתדרים מצוין|We get along great|get along = להסתדר
+t יש לי אח גדול|I have an older brother / I've an older brother|older למשפחה
+l We grew up together.|grew up מתחבר
+~תאר שני אנשים קרובים: אופי, מראה, ואיך נפגשתם.
+#2|Nashville|לקבוע תוכניות|הצעה: Wanna...?, Do you want to...?, How about + פועל עם ing. סירוב נעים: I'd love to, but... תמיד עם הצעה למועד אחר.
+=Are you free on Friday?|אתה פנוי ביום שישי?
+=How about grabbing lunch?|מה דעתך לתפוס ארוחת צהריים?
+=Can I take a rain check?|אפשר לדחות לפעם אחרת?
++grab|גְרַאבּ|לתפוס, לקחת מהר
++make it|מֵייק אִיט|להספיק, להגיע
++rain check|רֵיין צֶ'ק|דחייה למועד אחר
++sounds good|סָאוּנדז גוּד|נשמע טוב
+!We should hang out sometime הוא לפעמים נימוס בלבד. תוכנית אמיתית כוללת יום ושעה.
+>Hey, are you free on Friday?
+>I'd love to, but I can't make it. Rain check?
+>Sure. How about Sunday?
+>Sunday sounds good. Let's say noon.
+c How about ___ lunch?|grabbing|אחרי how about בא ing|grab;to grab
+c I can't come, אבל בנימוס:|I'd love to, but I can't|מרכך את הסירוב|No, I don't want;I refuse
+b אתה פנוי ביום שישי?|Are you free on Friday?|on לפני יום
+t אני לא יכול להגיע הערב|I can't make it tonight / I can't come tonight|make it = להצליח להגיע
+l Sunday sounds good.|תגובה טבעית להסכמה
+~כתוב 4 הודעות: הצעה, הסכמה, סירוב מנומס ושינוי מועד.
+#2|New Orleans|להביע דעה|I think, I feel like, If you ask me. לא להסכים בעדינות: I see your point, but... המשפט I'm agree שגוי: אומרים I agree.
+=I feel like it's too expensive.|אני מרגיש שזה יקר מדי.
+=I totally agree.|אני מסכים לגמרי.
+=I'm not sure about that.|אני לא בטוח לגבי זה.
++overrated|אוֹבֶרְרֵייטֶד|מוערך יתר על המידה
++totally|טוֹאוּטָלִי|לגמרי
++point|פּוֹינט|נקודה, טענה
++honestly|אוֹנֶסטלִי|בכנות
+!אמריקאים מרככים: You're wrong נשמע תוקפני. עדיף I see it differently.
+>Honestly, I feel like that movie is overrated.
+>Really? I loved it!
+>I see your point, but it was too long.
+>Okay, I agree with that.
+c I ___ with you.|agree|agree הוא פועל, בלי am|am agree;agreeing
+c אי הסכמה עדינה:|I see it differently|לא תוקף את האדם|You're wrong;That's stupid
+b אני מבין את הנקודה שלך, אבל זה יקר|I see your point but it's expensive|see your point
+t אני מסכים לגמרי|I totally agree / I completely agree|totally לפני הפועל
+l I'm not sure about that.|אי הסכמה מנומסת
+~הבע דעה על 5 דברים, עם סיבה לכל אחד.
+#2|Austin|סמול טוק וחברים חדשים|סמול טוק: הערה על המצב, ואז שאלה פתוחה. תגובה קצרה ושאלת המשך מחזיקות את השיחה.
+=How's it going?|מה קורה?
+=No way! Tell me more.|אין מצב! ספר לי עוד.
+=Let me give you my number.|אתן לך את המספר שלי.
++crazy weather|קְרֵייזִי ווֶדֶ'ר|מזג אוויר משוגע
++no way|נוֹאוּ ווֵיי|אין מצב
++catch up|קֶץ' אַפּ|להתעדכן
++keep in touch|קִיפּ אִין טַץ'|לשמור על קשר
+!How's it going? הוא ברכה. עונים Good, you? ולא דו"ח בריאות.
+>Crazy weather, huh?
+>I know, right? So, how do you know Mike?
+>We work together. How about you?
+>We went to school together. We were just catching up.
+c How's it going?|Good, you?|זו ברכה|I'm going home;By car
+c תגובה להפתעה:|No way!|אין מצב|No road!;Not way!
+b איך אתה מכיר את מייק?|How do you know Mike?|do + know
+t בוא נשמור על קשר|Let's keep in touch / Let's stay in touch|keep in touch
+l So, how do you know Mike?|do you נשמע d'ya
+~פתח שיחה קצרה עם AI או עם אדם, ושאל 3 שאלות המשך.
+#3|Detroit|Present Perfect|have/has + צורה שלישית. ניסיון חיים בלי זמן מוגדר: I've been to Paris. משהו שהתחיל ונמשך: I've lived here for two years. עם yesterday חוזרים ל-Past Simple.
+=I've never been to Texas.|מעולם לא הייתי בטקסס.
+=I've lived here for two years.|אני גר כאן שנתיים.
+=Have you eaten yet?|כבר אכלת?
++yet|יֶט|עדיין, כבר (בשאלה)
++since|סִינס|מאז
++so far|סוֹאוּ פָאר|עד עכשיו
++ever|אֶבֶר|אי פעם
+!בדיבור אמריקאי נפוץ גם Did you eat yet? במקום Have you eaten yet?
+>Have you ever been to Detroit?
+>No, I've never been there. Have you?
+>Yeah, I went last year. I loved it.
+>How long have you lived here?
+c I've been here ___ 2023.|since|since לנקודת התחלה|for;from
+c I ___ him yesterday.|saw|yesterday דורש Past Simple|have seen;seen
+b היית אי פעם בטקסס?|Have you ever been to Texas?|ever לפני been
+t אני גר כאן שנתיים|I've lived here for two years / I've been living here for two years|for למשך זמן
+l I've never been there.|I've נשמע חלש
+~כתוב 5 דברים שעשית בחיים ו-5 שעוד לא.
+#3|Cleveland|לספר סיפור: Past Continuous|was/were + ing הוא הרקע, ו-Past Simple הוא האירוע שקטע אותו: I was driving when he called. מחברים עם so, then, suddenly.
+=I was walking home when it started to rain.|הלכתי הביתה כשהתחיל לרדת גשם.
+=While we were eating, the lights went out.|בזמן שאכלנו, האורות כבו.
+=So anyway, I called him.|בקיצור, התקשרתי אליו.
++suddenly|סָאדֶנלִי|פתאום
++go out|גוֹאוּ אָאוּט|לכבות (אור), לצאת
++end up|אֶנד אַפּ|למצוא את עצמך בסוף
++so anyway|סוֹאוּ אֶנִיווֵיי|בקיצור
+!בסיפור חי אומרים So I'm sitting there, and this guy walks in, הווה במקום עבר.
+>You won't believe what happened last night.
+>What?
+>I was driving home when my car just stopped.
+>No way! What did you do?
+>I ended up walking for an hour.
+c I ___ when you called.|was sleeping|רקע שנמשך|slept;am sleeping
+c We ended up ___ home.|staying|end up + ing|stay;to stay
+b הלכתי הביתה כשהוא התקשר|I was walking home when he called|רקע ואז אירוע
+t מה עשית כשהתקשרתי?|What were you doing when I called|were לפני you
+l You won't believe what happened last night.|פתיחה קלאסית לסיפור
+~ספר בקול סיפור של דקה: רקע, הפתעה, סוף.
+#3|Minneapolis|Modals: צריך, כדאי, אולי|should = כדאי. have to = חייב. don't have to = לא חייב. might = אולי. can't, must not = אסור. אחריהם פועל בסיס.
+=You should call him.|כדאי לך להתקשר אליו.
+=I gotta go.|אני חייב ללכת.
+=It might rain.|אולי ירד גשם.
++gotta|גָאדָה|חייב, צריך
++might|מַייט|אולי, עשוי
++had better|הֶד בֶּטֶר|כדאי מאוד, אחרת
++probably|פְּרוֹבָּבּלִי|כנראה
+!gotta רק בדיבור. You'd better נשמע כמו אזהרה, לכן לחבר עדיף You should.
+>I gotta go. I have to work early tomorrow.
+>You don't have to leave yet, do you?
+>I should. I might miss the train.
+>Okay, text me when you get home.
+c You ___ pay. It's free.|don't have to|לא חייב|must not;shouldn't have
+c You should ___ to him.|talk|פועל בסיס|to talk;talking
+b אני חייב ללכת עכשיו|I have to go now|have to + פועל
+t אולי אני אאחר|I might be late / I may be late|might + be
+l I gotta go. Text me when you get home.|gotta = have got to
+~תן 5 עצות לאדם שעובר לארצות הברית.
+#3|Milwaukee|השוואות|קצר: cheaper than. ארוך: more expensive than. הכי: the best, the most. שווה: as good as. לא אומרים more better.
+=This one is cheaper than that one.|זה זול יותר מההוא.
+=It's not as cold as last year.|לא קר כמו בשנה שעברה.
+=That's the best pizza in town.|זו הפיצה הכי טובה בעיר.
++way better|ווֵיי בֶּטֶר|הרבה יותר טוב
++worth it|ווֹרת' אִיט|שווה את זה
++worse|ווֹרס|גרוע יותר
++pretty much|פְּרִיטִי מַץ'|פחות או יותר
+!way מחזק השוואה בדיבור: way cheaper. בכתיבה רשמית: much cheaper.
+>Which phone should I get?
+>This one is way better, but it's more expensive.
+>Is it worth it?
+>Honestly, the cheaper one is pretty much as good.
+c This is ___ than mine.|better|better כבר השוואה|more better;gooder
+c It's as big ___ mine.|as|as ... as|than;like
+b זה לא קר כמו אתמול|It's not as cold as yesterday|as cold as
+t זה זול יותר מהטלפון שלי|It's cheaper than my phone / This is cheaper than my phone|cheap + er
+l It's way better, but it's more expensive.|way = הרבה
+~השווה בין שתי ערים ב-6 משפטים.
+#3|Kansas City|תנאים: if|אמיתי: If it rains, I'll stay home. דמיוני: If I had money, I'd travel. אחרי if לא שמים will או would.
+=If you need help, call me.|אם אתה צריך עזרה, תתקשר.
+=If I were you, I'd wait.|במקומך הייתי מחכה.
+=What would you do?|מה היית עושה?
++unless|אַנלֶס|אלא אם כן
++in case|אִין קֵייס|למקרה ש-
++afford|אַפוֹרד|להרשות לעצמך
++quit|קְווִיט|להתפטר, להפסיק
+!If I was you נשמע הרבה בדיבור. If I were you היא הצורה התקנית.
+>If I had more money, I'd quit my job.
+>What would you do?
+>I'd start a company. What about you?
+>I'd travel, unless you gave me a job!
+c If it ___, we'll stay home.|rains|אין will אחרי if|will rain;would rain
+c If I ___ you, I'd wait.|were|תנאי דמיוני|am;will be
+b מה היית עושה במקומי?|What would you do if you were me?|would בשאלה, were אחרי if
+t אם אתה צריך עזרה, תתקשר אליי|If you need help, call me / Call me if you need help|הווה אחרי if
+l If I had more money, I'd quit my job.|I'd = I would
+~השלם בקול 6 פעמים: If I lived in America, I'd...
+#3|Omaha|רגשות, בעיות ומשפטים ארוכים|מחברים רעיונות: because, so, although, which. בעיה מסבירים בסדר: מה קרה, למה זה חשוב, מה צריך. bored = משועמם, boring = משעמם.
+=I'm frustrated because it keeps breaking.|אני מתוסכל כי זה כל הזמן מתקלקל.
+=Although I was tired, I went out.|למרות שהייתי עייף, יצאתי.
+=I'm stressed out about the move.|אני לחוץ לגבי המעבר.
++frustrated|פְרַסטרֵייטֶד|מתוסכל
++keep|קִיפּ|להמשיך שוב ושוב (+ing)
++stressed out|סְטרֶסט אָאוּט|לחוץ
++overwhelmed|אוֹבֶרווֶלמד|מוצף, עמוס רגשית
+!כדי לתמוך: That sucks הוא חברי ולא רשמי. עם בוס או אדם מבוגר: I'm sorry to hear that.
+>You okay? You look stressed out.
+>Yeah, I'm just overwhelmed. My laptop keeps crashing.
+>That sucks. Do you want some help?
+>That would be great, because I have no idea what to do.
+c The movie was so ___.|boring|הסרט גורם לשעמום|bored;bore
+c It keeps ___.|breaking|keep + ing|break;to break
+b אני לחוץ לגבי המעבר|I'm stressed out about the move|about אחרי stressed
+t למרות שהייתי עייף, הלכתי לעבודה|Although I was tired, I went to work / Even though I was tired, I went to work|although בלי but
+l My laptop keeps crashing.|keep + ing
+~הסבר בעיה אמיתית ב-5 משפטים מחוברים.
+#4|Seattle|להיכנס לשיחה קבוצתית|לא מחכים לשקט: משתמשים במילות כניסה. Speaking of..., That reminds me..., Wait, what? לבקש חזרה בלי להתבייש: Sorry, I missed that.
+=Speaking of food, are you hungry?|אם כבר מדברים על אוכל, אתה רעב?
+=Sorry, I missed that.|סליחה, פספסתי את זה.
+=That reminds me of something.|זה מזכיר לי משהו.
++speaking of|סְפִּיקִינג אוֹב|אם כבר מדברים על
++remind|רִימַיינד|להזכיר
++miss|מִיס|לפספס
++go ahead|גוֹאוּ אַהֶד|בבקשה, תמשיך
+!אם שניכם התחלתם לדבר: Sorry, go ahead.
+>So we got lost for three hours.
+>That reminds me of our trip to Seattle!
+>Oh, sorry, go ahead.
+>No, no, you go. I wanna hear this.
+c דיברתם יחד בטעות:|Sorry, go ahead|נותן לשני לדבר|Stop talking;Go away
+c That reminds ___ of home.|me|remind + אדם + of|to me;I
+b אם כבר מדברים על אוכל, אתה רעב?|Speaking of food are you hungry?|speaking of + נושא
+t סליחה, פספסתי את זה|Sorry, I missed that / Sorry I missed it|miss = לפספס
+l That reminds me of our trip.|מעבר טבעי לסיפור
+~צפה בסצנה קבוצתית מסדרה ורשום 3 מילות כניסה.
+#4|Portland|הומור וסרקזם|סרקזם אומר את ההפך בטון שטוח: Oh, great, כשמשהו נכשל. I'm just kidding מבהיר בדיחה. לא הבנת? I don't get it.
+=I'm just messing with you.|אני סתם צוחק איתך.
+=I don't get it.|אני לא מבין את הבדיחה.
+=Well, that went well.|נו, זה הלך נהדר (בציניות).
++kidding|קִידִינג|מתלוצץ
++mess with|מֶס ווִית'|להתגרות, לעבוד על
++get it|גֶט אִיט|להבין
++hilarious|הִילֶרִיאַס|קורע מצחוק
+!בטוח לצחוק על עצמך או על המצב. הומור על מוצא, דת או מראה לא מתאים, במיוחד בעבודה.
+>I just dropped my coffee on my laptop.
+>Wow. Your Monday is going great.
+>Yeah, best day ever.
+>I'm kidding! Do you need a towel?
+c הגשם הרס את הפיקניק: "Perfect." הדובר:|is being sarcastic|מתכוון להפך|loves rain;is very happy
+c לא הבנת בדיחה:|I don't get it|get = להבין|I don't take it;I don't have it
+b אני סתם צוחק איתך|I'm just messing with you|mess with
+t אני סתם מתלוצץ|I'm just kidding / I'm just joking / I'm only kidding|just = סתם
+l Yeah, best day ever.|בציניות, בטון שטוח
+~מצא קטע סטנדאפ קצר עם כתוביות והסבר בקול בדיחה אחת.
+#4|Los Angeles|סלנג: מתי ועם מי|סלנג מתאים לחברים. my bad = טעות שלי, lowkey = קצת בשקט, I'm good = לא תודה. מול לקוח או רופא: Sorry about that, No, thank you.
+=My bad, I forgot.|טעות שלי, שכחתי.
+=I'm lowkey nervous.|אני קצת לחוץ, בינינו.
+=That place is legit.|המקום הזה באמת טוב.
++my bad|מַיי בֶּד|טעות שלי
++legit|לֶגִ'יט|אמיתי, רציני
++lowkey|לוֹאוּקִי|קצת, בלי להכריז
++broke|בְּרוֹאוּק|בלי כסף
+!סלנג מתחלף מהר. קודם להבין, ורק כששומעים אותו סביבך להשתמש.
+>You want another slice?
+>I'm good, thanks. I'm kinda broke this week, by the way.
+>My bad, I should've picked a cheaper place.
+>No, this place is legit!
+c "Want more?" "I'm good." =|No, thanks|סירוב מנומס|Yes, please;I am a good person
+c התנצלות בפני לקוח:|I'm sorry about that|my bad לא רשמי|My bad, dude;Oops lol
+b טעות שלי, שכחתי להתקשר|My bad I forgot to call|my bad = טעות שלי
+t אין לי כסף השבוע|I'm broke this week / I have no money this week / I don't have money this week / I don't have any money this week|broke = בלי כסף
+l I'm kinda broke this week.|kinda = kind of
+~קח 5 ביטויי סלנג וכתוב גרסה מנומסת לכל אחד.
+#4|San Diego|ניבים שבאמת שומעים|לא מתרגמים מילה במילה. לומדים ניב כיחידה אחת, עם מצב. It's a piece of cake = קלי קלות.
+=It's not rocket science.|זה לא מסובך.
+=Let's call it a day.|בוא נסיים להיום.
+=I'm on the fence.|אני מתלבט.
++piece of cake|פִּיס אוֹב קֵייק|קלי קלות
++on the fence|אוֹן דֶ'ה פֶנס|מתלבט
++call it a day|קוֹל אִיט אַ דֵיי|לסיים להיום
++hit me up|הִיט מִי אַפּ|תכתוב לי
+!It's raining cats and dogs כמעט לא נשמע היום. פשוט: It's pouring.
+>Are you coming to San Diego with us?
+>I'm on the fence. Is it expensive?
+>Not really. Hit me up when you decide.
+>Will do. Okay, I'm tired. Let's call it a day.
+c I'm on the fence =|I haven't decided|מתלבט|I'm outside;I'm angry
+c The test was a piece of ___.|cake|קלי קלות|pie;bread
+b בוא נסיים להיום|Let's call it a day|יחידה אחת
+t אני מתלבט|I'm on the fence|הניב מהשיעור
+l Hit me up when you decide.|hit me up = צור קשר
+~כתוב מצב אמיתי מחייך לכל ניב.
+#4|Phoenix|Phrasal verbs יומיומיים|פועל + מילה קטנה = משמעות חדשה. כינוי נכנס באמצע כשהפועל ניתן להפרדה: pick it up, לא pick up it. run into אינו ניתן להפרדה.
+=Can you pick me up?|אתה יכול לאסוף אותי?
+=I ran into Mike.|נתקלתי במייק.
+=They called it off.|הם ביטלו את זה.
++pick up|פִּיק אַפּ|לאסוף, להרים
++run into|רַאן אִינטוּ|להיתקל ב-
++call off|קוֹל אוֹף|לבטל
++put off|פּוּט אוֹף|לדחות
+!אמריקאים מעדיפים put off על postpone בשיחה. במייל רשמי postpone מצוין.
+>Guess who I ran into today?
+>Who?
+>Mike! He said they called off the party.
+>Oh no. Can you still pick me up at six?
+c Pick ___.|it up|כינוי באמצע|up it;up of it
+c Stop putting it ___!|off|put off = לדחות|on;in
+b אתה יכול לאסוף אותי בשש?|Can you pick me up at six?|me באמצע
+t נתקלתי במייק אתמול|I ran into Mike yesterday / I bumped into Mike yesterday|ran = עבר של run
+l They called off the party.|called off מתחבר
+~כתוב סיפור של 6 משפטים עם כל ארבעת הפעלים.
+#4|Santa Fe|דיבור מהיר ומבטאים|מילים קטנות נחלשות: to נשמע tuh, and נשמע n. t בין תנועות נשמע כמו d: water, better. בדרום שומעים y'all במקום you לרבים. מקשיבים למילים המודגשות.
+=I should've told you.|הייתי צריך לספר לך.
+=Whatcha gonna do?|מה תעשה?
+=Lemme know.|תודיע לי.
++lemme|לֶמִי|תן לי (let me)
++shoulda|שׁוּדָה|הייתי צריך (should have)
++y'all|יוֹל|אתם, בדרום
++dunno|דָנוֹאוּ|לא יודע
+!אל תכתוב should of. הצורה הנכונה should've.
+>What are y'all gonna do tonight?
+>I dunno. We should've made plans.
+>Lemme call Sam. He's better at this.
+>Okay, lemme know what he says.
+c shoulda =|should have|קיצור בדיבור|should had;should of
+c water באמריקאית נשמעת בערך|wah-der|t רך בין תנועות|wah-ter;wah-zer
+b תודיע לי מה הוא אומר|Let me know what he says|let me = lemme
+t הייתי צריך להתקשר אליך|I should have called you / I should've called you|should have + צורה שלישית
+l We should've made plans.|should've נשמע shoulda
+~שמע 30 שניות פודקאסט 3 פעמים: רעיון, מילים, ואז חזרה יחד עם הדובר.
+#4|Salt Lake City|להגיב מהר בלי לתרגם|זוכרים משפטים שלמים, לא מילים. קונים זמן: Let me think, That's a good question. חסרה מילה? מתארים: It's the thing you use to...
+=That's a good question.|שאלה טובה.
+=It's the thing you use to open bottles.|זה הדבר שפותחים איתו בקבוקים.
+=What's the word for it?|מה המילה לזה?
++let me think|לֶט מִי ת'ִינק|תן לי לחשוב
++you know what I mean|יוּ נוֹאוּ ווָאט אַיי מִין|אתה מבין למה אני מתכוון
++sort of|סוֹרט אוֹב|בערך
++whatever|ווָאטֶבֶר|מה שזה לא יהיה, לא משנה
+!Whatever לבד כתשובה נשמע מזלזל.
+>What's your favorite movie?
+>Hmm, that's a good question. Let me think.
+>Take your time.
+>It's the one with the, what's the word, the spinning thing at the end.
+c שכחת את המילה "פותחן":|It's the thing you use to open bottles|מתארים וממשיכים|I stop talking;Petachan
+c לקנות זמן:|Let me think|משפט טבעי|Wait silence;I translate
+b מה המילה לזה?|What's the word for it?|word for
+t תן לי לחשוב על זה|Let me think about it|think about
+l You know what I mean?|נשמע מחובר
+~דבר דקה על נושא אקראי בלי לעצור. חסרה מילה? תאר.
+#5|San Jose|לדבר על קוד עם מפתחים|פעלים של צוות פיתוח: push, merge, deploy, fix, break. לתאר תקלה: מה ניסית, מה ציפית, מה קרה.
+=I pushed the fix.|העליתי את התיקון.
+=It works on my machine.|אצלי זה עובד.
+=Can you review my code?|אתה יכול לעבור על הקוד שלי?
++deploy|דִיפְּלוֹי|להעלות לסביבה פעילה
++feature|פִיצֶ'ר|יכולת במוצר
++crash|קְרַאש|לקרוס
++workaround|ווֹרקַארָאוּנד|מעקף
+!It works on my machine היא גם בדיחה קבועה בין מפתחים.
+>The app crashes when I log in.
+>Weird. It works on my machine.
+>Classic. I expected to see the home page.
+>Okay, I'll push a fix. Can you review it?
+c לדווח תקלה טוב:|It crashes when I log in|פעולה ותוצאה|It's bad;Code no good
+c We ___ the new version last night.|deployed|deploy = להעלות|employed;destroyed
+b אתה יכול לעבור על הקוד שלי?|Can you review my code?|review
+t האפליקציה קורסת כשאני מתחבר|The app crashes when I log in / The app crashes when I sign in|log in = להתחבר
+l I'll push a fix.|push = להעלות קוד
+~תאר תקלה שהייתה לך: ניסיתי, ציפיתי, קרה.
+#5|Reno|שרתים, ענן ו-API|API מאפשר לתוכנות לדבר. מסבירים עם It lets you..., It's like..., Basically... טבעי לומר in the cloud ו-on the server.
+=The API returns the data.|ה-API מחזיר את הנתונים.
+=It lets you store files in the cloud.|זה מאפשר לך לשמור קבצים בענן.
+=We need to scale up.|אנחנו צריכים להגדיל משאבים.
++request|רִיקְווֶסט|בקשה
++store|סְטוֹר|לאחסן
++scale up|סְקֵייל אַפּ|להגדיל קיבולת
++outage|אָאוּטֶג'|השבתה, הפסקת שירות
+!down = לא זמין, slow = איטי, up and running = עובד.
+>Why was the site down?
+>There was an outage in the cloud.
+>So the API couldn't handle requests?
+>Basically, yeah. It's up and running now.
+c It ___ you store files.|lets|let + אדם + פועל בסיס|allows;gives
+c The server is up and ___.|running|ביטוי קבוע|working on;walking
+b ה-API מחזיר את הנתונים|The API returns the data|return = להחזיר
+t הייתה השבתה אתמול בלילה|There was an outage last night|there was = היה
+l The site is up and running now.|n במקום and
+~הסבר API לסבתא שלך באנגלית, עם It's like.
+#5|Boise|סוכני AI ואוטומציה|סוכן AI מקבל מטרה, משתמש בכלים ומבצע צעדים. מדברים גם על מגבלות: It sometimes makes things up. so that = כדי ש-.
+=The agent uses tools to finish the task.|הסוכן משתמש בכלים כדי לסיים את המשימה.
+=I automated my emails.|הפכתי את המיילים לאוטומטיים.
+=It sometimes makes things up.|לפעמים זה ממציא דברים.
++automate|אוֹטוֹמֵייט|להפוך לאוטומטי
++make up|מֵייק אַפּ|להמציא
++from scratch|פְרוֹם סְקרַאץ'|מאפס
++prompt|פְּרוֹמפְּט|הנחיה למודל
+!We built it from scratch = בנינו מאפס. נשמע טבעי בכל שיחת הייטק.
+>I built an AI agent from scratch.
+>Cool. What does it do?
+>It reads my emails and writes replies.
+>Does it ever make things up?
+>Sometimes, so I check everything before I send it.
+c We built it from ___.|scratch|מאפס|zero point;start
+c AI sometimes makes things ___.|up|make up = להמציא|on;off
+b בניתי סוכן מאפס|I built an agent from scratch|built = עבר של build
+t הסוכן קורא את המיילים שלי|The agent reads my emails / The agent reads my email|agent מקבל s בפועל
+l I check everything before I send it.|before = לפני
+~תאר משימה שהיית הופך לאוטומטית: בעיה, פתרון, סיכון.
+#5|Boulder|סטארטאפים והצגת פרויקט|פיץ' קצר: We help [מי] do [מה] by [איך]. אחר כך מצב: We just launched. מספרים אומרים פשוט: We have 200 users.
+=We help small teams save time.|אנחנו עוזרים לצוותים קטנים לחסוך זמן.
+=We just launched last week.|השקנו בשבוע שעבר.
+=What problem does it solve?|איזו בעיה זה פותר?
++launch|לוֹנץ'|להשיק
++raise money|רֵייז מָאנִי|לגייס כסף
++run out of|רַאן אָאוּט אוֹב|להיגמר
++user|יוּזֶר|משתמש
+!אחרי הצגה טוב לשאול: What do you think? אמריקאים יפתחו במחמאה, אז הקשב למה שבא אחרי but.
+>So what does your startup do?
+>We help small teams save time by automating reports.
+>Love it. Are you raising money?
+>Not yet. We just launched, but we won't run out of cash soon.
+c We help people ___ money.|save|help + פועל בסיס|saving;saves
+c We ran out ___ money.|of|run out of|from;off
+b איזו בעיה זה פותר?|What problem does it solve?|does + solve
+t אנחנו עוזרים לצוותים לחסוך זמן|We help teams save time / We help teams to save time|help + פועל
+l We just launched last week.|just = ממש עכשיו
+~הקלט פיץ' של 30 שניות לרעיון שלך.
+#5|Houston|אנגלית חשמל וטכנית|מונחי יסוד: breaker = מפסק, outlet = שקע, wire = חוט, voltage = מתח. בארצות הברית שקע ביתי רגיל הוא 120 וולט. הוראות נותנים בפועל בסיס: Turn off the power.
+=Turn off the power first.|כבה קודם את החשמל.
+=The breaker keeps tripping.|המפסק קופץ כל הזמן.
+=The outlet is dead.|השקע לא עובד.
++breaker|בְּרֵייקֶר|מפסק
++outlet|אָאוּטלֶט|שקע
++ground|גְרָאוּנד|הארקה
++trip|טְרִיפּ|לקפוץ (מפסק), גם טיול
+!אמריקאים אומרים ground, ובבריטית earth. עבודת חשמל דורשת רישיון לפי חוקי המקום.
+>The outlet in the kitchen is dead.
+>Did you check the breaker?
+>Yeah, it keeps tripping.
+>Turn off the power. There might be a loose wire.
+c הארקה באמריקאית:|ground|earth היא בריטית|floor;land
+c The breaker keeps ___.|tripping|קופץ שוב ושוב|jumping;travel
+b כבה קודם את החשמל|Turn off the power first|הוראה בפועל בסיס
+t בדקת את המפסק?|Did you check the breaker|did + check
+l There might be a loose wire.|loose = רופף
+~הסבר ב-6 משפטים איך מאתרים תקלה, עם first, then, after that.
+#6|Dallas|לשכור דירה|מונחים: lease = חוזה, deposit = פיקדון, utilities = חשמל, מים וכדומה. שואלים מה כלול ומה תנאי היציאה לפני שחותמים.
+=Are utilities included?|החשבונות כלולים?
+=How much is the deposit?|כמה הפיקדון?
+=The sink is leaking.|הכיור דולף.
++lease|לִיס|חוזה שכירות
++deposit|דִיפּוֹזִיט|פיקדון
++utilities|יוּטִילִיטִיז|חשבונות שוטפים
++landlord|לֶנדלוֹרד|בעל הבית
+!studio = חדר אחד, one-bedroom = חדר שינה ועוד סלון. הספירה שונה מבישראל.
+>Hi, I'm calling about the apartment. Is it still available?
+>Yes, it is. It's fifteen hundred a month.
+>Are utilities included?
+>Just water. The deposit is one month's rent.
+>Can I come see it tomorrow?
+c חוזה שכירות:|lease|lease = חוזה|release;list
+c ___ utilities included?|Are|utilities ברבים|Is;Do
+b הדירה עדיין פנויה?|Is the apartment still available?|still לפני available
+t כמה הפיקדון?|How much is the deposit|how much לכסף
+l Are utilities included?|שאלה חשובה לפני חתימה
+~כתוב הודעה לבעל דירה עם 5 שאלות.
+#6|San Antonio|בנק, טלפון ושירות לקוחות|בקשה מנומסת: I'd like to..., Could you...? כשיש בעיה: There's a charge I don't recognize. לסיום: Can I get a confirmation number?
+=I'd like to open an account.|הייתי רוצה לפתוח חשבון.
+=There's a charge I don't recognize.|יש חיוב שאני לא מזהה.
+=Can I speak to a manager?|אפשר לדבר עם מנהל?
++checking account|צֶ'קִינג אַקָאוּנט|חשבון עובר ושב
++charge|צַ'ארג'|חיוב
++refund|רִיפַאנד|החזר כספי
++fee|פִי|עמלה
+!checking הוא חשבון יומיומי ו-savings חיסכון. לעולם אל תמסור קוד אימות למי שהתקשר אליך.
+>Thanks for calling. How can I help you?
+>There's a charge I don't recognize.
+>I'm sorry about that. Can you verify your name?
+>Sure. Can I get a refund?
+>Yes, it'll take three to five days.
+c בקשה מנומסת:|I'd like to open an account|I'd like במקום I want|I want account;Open me account
+c החזר כספי:|refund|refund|return money back;receipt
+b יש חיוב שאני לא מזהה|There's a charge I don't recognize|there's = יש
+t אפשר לקבל החזר?|Can I get a refund / Could I get a refund|get a refund
+l Can I speak to a manager?|משפט מנומס
+~שחק שיחת שירות עם AI ובקש ביטול חיוב.
+#6|Tampa|בריאות|תסמינים: I have a fever, My back hurts. בית מרקחת: pharmacy. בחירום מתקשרים 911; urgent care מתאים לדחוף שאינו מסכן חיים.
+=I've had a headache for two days.|יש לי כאב ראש כבר יומיים.
+=Do you take my insurance?|אתם מקבלים את הביטוח שלי?
+=I'm allergic to penicillin.|אני אלרגי לפניצילין.
++fever|פִיבֶר|חום
++insurance|אִינשׁוּרֶנס|ביטוח
++appointment|אַפּוֹינטמֶנט|תור
++prescription|פְּרִיסקְרִיפּשֶׁן|מרשם
+!copay הוא הסכום שמשלמים בביקור. שואלים מראש: Are you in-network?
+>I'd like to make an appointment.
+>What's going on?
+>I've had a fever since Monday.
+>Okay. Do you have insurance?
+>Yes. Do you take this one?
+c My back ___.|hurts|back ביחיד|hurt me;is hurt me
+c מצב מסכן חיים:|Call 911|מספר החירום בארצות הברית|Make an appointment;Send an email
+b אתם מקבלים את הביטוח שלי?|Do you take my insurance?|take = לקבל
+t אני רוצה לקבוע תור|I'd like to make an appointment / I want to make an appointment / I would like to make an appointment|make an appointment
+l I've had a fever since Monday.|since לנקודת התחלה
+~תרגל בקול: שם, תסמין, ממתי, אלרגיות.
+#6|Orlando|תחבורה וקניות|on לאוטובוס ורכבת, in למכונית. לשאול דרך: How do I get to...? בחנות: Do you have this in a medium? המחיר על המדף לרוב לפני מס.
+=How do I get to the airport?|איך מגיעים לשדה התעופה?
+=Do you have this in a medium?|יש לכם את זה במידה בינונית?
+=I'd like to return this.|אני רוצה להחזיר את זה.
++get to|גֶט טוּ|להגיע אל
++on sale|אוֹן סֵייל|במבצע
++return|רִיטֶרן|להחזיר
++ride|רַייד|נסיעה, טרמפ
+!for sale = למכירה, on sale = במבצע. Can you give me a ride? = תיתן לי טרמפ?
+>Excuse me, how do I get to the mall?
+>Take the bus and get off at Pine Street.
+>Is it far?
+>No, like ten minutes. Everything's on sale today, by the way.
+c במבצע:|on sale|for sale = למכירה|for sale;in sale
+c I'm ___ the bus.|on|on לתחבורה ציבורית|in;at the
+b איך אני מגיע לשדה התעופה?|How do I get to the airport?|do I + get to
+t אני רוצה להחזיר את זה|I'd like to return this / I want to return this / I would like to return this|return = להחזיר
+l Can you give me a ride?|give me נשמע gimme
+~הסבר באנגלית את הדרך מהבית שלך לחנות.
+#6|Charlotte|עבודה: ישיבות וצוות|עדכון: I finished X, I'm working on Y, I'm stuck on Z. בקשה: Could you take a look? לדחות בעדינות: I can get to it tomorrow.
+=I'm stuck on this one.|אני תקוע עם זה.
+=Could you take a look?|תוכל להציץ?
+=Let's touch base tomorrow.|בוא נדבר מחר ונתעדכן.
++deadline|דֶדלַיין|מועד אחרון
++touch base|טַץ' בֵּייס|להתעדכן בקצרה
++follow up|פוֹלוֹאוּ אַפּ|לחזור לנושא
++heads up|הֶדז אַפּ|התראה מראש
+!Just a heads up = רק שתדע מראש. by Friday = עד יום שישי לכל המאוחר, until Friday = לאורך הזמן עד שישי.
+>Quick update: I finished the design, but I'm stuck on the login.
+>Want me to take a look?
+>That'd be great. The deadline is Friday.
+>Okay. Let's touch base tomorrow.
+c Finish it ___ Friday.|by|מועד אחרון|until;since
+c Just a heads ___.|up|התראה מראש|on;down
+b אני תקוע עם הבאג הזה|I'm stuck on this bug|stuck on
+t תוכל להציץ?|Could you take a look / Can you take a look|take a look
+l Let's touch base tomorrow.|ביטוי נפוץ בעבודה
+~תן עדכון יומי בקול: סיימתי, עובד על, תקוע.
+#6|Raleigh|ראיון עבודה בקצרה|ספר בסדר: מצב, פעולה, תוצאה. חולשה: אמיתית ומה אתה עושה לגביה. בסוף תמיד שאל שאלה.
+=I'm a quick learner.|אני לומד מהר.
+=I led a small project.|הובלתי פרויקט קטן.
+=What does a typical day look like?|איך נראה יום רגיל?
++strength|סְטרֶנגת'|חוזקה
++experience|אֶקספִּירִיאֶנס|ניסיון
++lead|לִיד|להוביל (עבר: led)
++salary range|סָלֶרִי רֵיינג'|טווח שכר
+!Tell me about yourself אינו סיפור חיים. דקה: הווה, עבר רלוונטי, למה כאן.
+>So, tell me about yourself.
+>I work with computers, and I'm building AI tools.
+>Tell me about a problem you solved.
+>Our server kept crashing, so I found the bug and fixed it.
+c I ___ a project last year.|led|עבר של lead|lead;leaded
+c I have five years ___ experience.|of|years of experience|for;in
+b איך נראה יום רגיל?|What does a typical day look like?|does + look like
+t אני לומד מהר|I'm a quick learner / I learn quickly / I learn fast / I'm a fast learner|learner = לומד
+l Tell me about a problem you solved.|solved = פתרת
+~הקלט תשובה אחת לפי מצב, פעולה, תוצאה.
+#7|Baltimore|דעות מורכבות ודיון|מבנה: טענה, סיבה, דוגמה, הסתייגות. That said = עם זאת. to some extent = במידה מסוימת. סותרים רעיון ולא אדם.
+=That said, there are real risks.|עם זאת, יש סיכונים אמיתיים.
+=I agree to some extent.|אני מסכים במידה מסוימת.
+=It depends on how you look at it.|תלוי איך מסתכלים על זה.
++that said|דֶ'ט סֶד|עם זאת
++trade-off|טְרֵיידוֹף|פשרה בין יתרון לחיסרון
++to some extent|טוּ סַאם אֶקסטֶנט|במידה מסוימת
++compelling|קוֹמפֶּלִינג|משכנע
+!Fair enough = מקובל עליי, גם אם לא השתכנעתי לגמרי.
+>I think AI will create more jobs than it destroys.
+>I agree to some extent. That said, some people will be left behind.
+>Fair enough, but that's true of every technology.
+>Sure, but the speed is what worries me.
+c "עם זאת" בדיבור רהוט:|That said|מסייג טענה|That told;It says
+c It depends ___ the situation.|on|depend on|in;of
+b אני מסכים במידה מסוימת|I agree to some extent|extent
+t זה תלוי במצב|It depends on the situation / That depends on the situation|depend on
+l That said, there are real risks.|הסתייגות
+~טען דקה בעד עבודה מהבית, ואז דקה נגד.
+#7|Pittsburgh|ניואנסים: ריכוך והדגשה|C1 הוא דיוק בטון. מרכך: It seems like, I might be wrong, but. מדגיש: What I love is..., I do like it. do לפני פועל מדגיש.
+=What bothers me is the price.|מה שמפריע לי הוא המחיר.
+=I do like it, but it's not for me.|אני כן אוהב את זה, אבל זה לא בשבילי.
+=I might be wrong, but it seems risky.|אולי אני טועה, אבל זה נראה מסוכן.
++bother|בָּאדֶ'ר|להפריע
++seem|סִים|להיראות, להצטייר
++subtle|סָאטֶל|עדין, דק
++blunt|בְּלַאנט|ישיר עד בוטה
+!ישירות ישראלית יכולה להישמע blunt. Maybe we could... הוא לעתים קרובות ביקורת.
+>What do you think of the plan?
+>I do like it. What bothers me is the timing.
+>Is that a no?
+>I might be wrong, but it seems a little rushed.
+c I ___ like it! (הדגשה)|do|do מדגיש|am;be
+c The b in 'subtle' is ___.|silent|נשמע סאטל|loud
+b מה שמפריע לי הוא המחיר|What bothers me is the price|מבנה הדגשה
+t אולי אני טועה, אבל זה נראה מסוכן|I might be wrong, but it seems risky / I may be wrong, but it seems risky / I might be wrong, but it seems dangerous|ריכוך לפני ביקורת
+l What bothers me is the timing.|ההדגשה על timing
+~כתוב 5 ביקורות ישירות ורכך כל אחת.
+#7|Buffalo|דיבור מקצועי וסיכום שיחה|לסכם: So what I'm hearing is... להבהיר: Just to clarify. לשנות עבר דמיוני: If we had tested it, we would have found the bug.
+=Just to clarify, who owns this?|רק להבהיר, מי אחראי על זה?
+=If we had tested it, we would have found the bug.|אם היינו בודקים, היינו מוצאים את הבאג.
+=It boils down to cost.|זה מסתכם בעלות.
++clarify|קְלֶרִיפַיי|להבהיר
++boil down to|בּוֹיל דָאוּן טוּ|להסתכם ב-
++in hindsight|אִין הַיינדסַייט|בדיעבד
++pushback|פּוּשׁבֶּק|התנגדות
+!בדיבור would have נשמע woulda. בכתיבה תמיד would have.
+>In hindsight, we should have tested it more.
+>If we had, we would have found the bug.
+>Just to clarify, are we delaying the launch?
+>Yes. It boils down to quality.
+c If I had known, I ___ called.|would have|תנאי שלישי|will have;had
+c It boils ___ to money.|down|ביטוי קבוע|up;off
+b בדיעבד היינו צריכים לחכות|In hindsight we should have waited|should have + צורה שלישית
+t אם הייתי יודע, הייתי מתקשר|If I had known, I would have called / If I'd known, I would have called / I would have called if I had known|had known ואז would have
+l It boils down to quality.|ביטוי מקצועי
+~סכם סרטון של 5 דקות בדקה, ואז ב-20 שניות.
+#7|Honolulu|שטף: לדבר כמו עצמך|היעד אינו אפס מבטא אלא שיחה זורמת. שטף = יחידות מוכנות, תיקון עצמי קצר (I mean), וסיפור עם עמדה. מרחיבים כל תשובה: טענה, פרט, רגש, שאלה.
+=I used to translate everything in my head.|פעם הייתי מתרגם הכול בראש.
+=I'm getting used to it.|אני מתרגל לזה.
+=I've come a long way.|עברתי דרך ארוכה.
++used to|יוּסט טוּ|פעם נהגתי
++get used to|גֶט יוּסט טוּ|להתרגל ל- (+ing)
++come a long way|קַאם אַ לוֹנג ווֵיי|לעבור דרך ארוכה
++on the same page|אוֹן דֶ'ה סֵיים פֵּייג'|מסכימים, מתואמים
+!I used to live = פעם גרתי. I'm used to living = אני רגיל לגור. ההבדל קטן והמשמעות שונה לגמרי.
+>How's life in the US?
+>I'm still getting used to it, but I love it.
+>Your English is great, by the way.
+>Thanks! I used to translate everything in my head. I've come a long way.
+c I'm used to ___ early.|getting up|be used to + ing|get up;got up
+c I ___ live in Israel. (פעם)|used to|הרגל או מצב בעבר|am used to;use to
+b אני עדיין מתרגל לזה|I'm still getting used to it|get used to
+t פעם הייתי מתרגם הכול|I used to translate everything|used to + פועל בסיס
+l I've come a long way.|ובצדק
+~דבר 5 דקות ברצף על המסע שלך באנגלית. הקלט ושמור להשוואה.
+`;
+
+// Teaching order (by lesson position) with the city of each stop: a real route, from Boston to Honolulu.
+const ROUTE = `6 Boston,0 New York,1 Philadelphia,2 Baltimore,3 Washington,7 Richmond,8 Charlotte,12 Atlanta,9 Orlando,10 Miami,4 New Orleans,11 Nashville,14 Chicago,13 Detroit,15 Milwaukee,16 Minneapolis,17 Omaha,18 Kansas City,19 Seattle,20 Portland,24 Los Angeles,21 San Diego,23 Phoenix,22 Santa Fe,25 Salt Lake City,5 San Francisco,26 San Jose,27 Las Vegas,28 Denver,29 Boulder,30 Houston,31 Dallas,32 San Antonio,33 Austin,34 Memphis,35 Louisville,36 Cincinnati,38 Pittsburgh,37 Cleveland,39 Buffalo,40 Honolulu`;
+
+// Words that did not appear inside their own lesson: a sentence that ties each one to the topic.
+const CONTEXT = `look for|I'm looking for my keys.|אני מחפש את המפתחות שלי.
+receipt|Can I get a receipt, please?|אפשר קבלה בבקשה?
+be into|I'm really into music.|אני ממש בעניין של מוזיקה.
+since|I've been here since 2023.|אני כאן מאז 2023.
+end up|We ended up staying home.|בסוף נשארנו בבית.
+mess with|Relax, I'm just messing with you.|תירגע, אני סתם צוחק איתך.
+put off|Stop putting it off and call him!|תפסיק לדחות את זה ותתקשר אליו!
+shoulda|I shoulda called you.|הייתי צריך להתקשר אליך.
+whatever|Order whatever you want.|תזמין מה שאתה רוצה.
+deploy|We deployed the new version last night.|העלינו את הגרסה החדשה אתמול בלילה.
+make up|AI sometimes makes things up.|בינה מלאכותית ממציאה דברים לפעמים.
+ground|The green wire is the ground.|החוט הירוק הוא ההארקה.
+lease|I signed a one-year lease.|חתמתי על חוזה לשנה.
+heads up|Just a heads up, I'll be late tomorrow.|רק שתדע מראש, אני אאחר מחר.
+experience|I have five years of experience.|יש לי חמש שנות ניסיון.
+lead|I led a small project last year.|הובלתי פרויקט קטן בשנה שעברה.
+subtle|It's a subtle difference.|זה הבדל עדין.
+blunt|Sorry to be blunt, but the plan won't work.|סליחה על הישירות, אבל התוכנית לא תעבוד.
+get used to|I'm getting used to the weather.|אני מתרגל למזג האוויר.
+be on my way|I'm on my way. See you in ten minutes!|אני בדרך. נתראה בעוד עשר דקות!
+have a blast|We had a blast at the party last night.|נהנינו בטירוף במסיבה אתמול.
+figure out|I'm gonna figure it out tomorrow.|אני אבין את זה מחר.
+bug|I found a bug in the app.|מצאתי באג באפליקציה.
+move here|I moved here last month.|עברתי לכאן בחודש שעבר.
+grow up|I grew up in a big family.|גדלתי במשפחה גדולה.
+roommate|My roommate is like a brother to me.|השותף שלי לדירה הוא כמו אח בשבילי.
+catch up|Let's grab a coffee and catch up.|בוא נשתה קפה ונתעדכן.
+so far|I've visited three states so far.|ביקרתי בשלוש מדינות עד עכשיו.
+suddenly|I was driving when suddenly the car stopped.|נהגתי כשפתאום המכונית נעצרה.
+go out|We were eating when the lights went out.|אכלנו כשהאורות כבו.
+had better|You'd better hurry, or you'll miss the train.|כדאי מאוד שתמהר, אחרת תפספס את הרכבת.
+probably|I should probably go home.|כנראה כדאי שאלך הביתה.
+worse|The traffic is worse than yesterday.|הפקקים גרועים יותר מאתמול.
+in case|Take my number in case you need help.|קח את המספר שלי למקרה שתצטרך עזרה.
+afford|I'd buy it if I could afford it.|הייתי קונה את זה אם הייתי יכול להרשות לעצמי.
+hilarious|That joke was hilarious!|הבדיחה הזאת הייתה קורעת!
+piece of cake|Don't worry, it's a piece of cake.|אל תדאג, זה קלי קלות.
+pick up|Can you pick me up at the airport?|אתה יכול לאסוף אותי משדה התעופה?
+run into|I ran into an old friend at the store.|נתקלתי בחבר ותיק בחנות.
+call off|They called off the game because of the rain.|ביטלו את המשחק בגלל הגשם.
+you know what I mean|It's fun but tiring, you know what I mean?|זה כיף אבל מעייף, אתה מבין למה אני מתכוון?
+sort of|It's sort of like a phone, but bigger.|זה בערך כמו טלפון, רק גדול יותר.
+feature|We're shipping a new feature today.|אנחנו משחררים היום יכולת חדשה.
+workaround|I don't have a fix yet, but there's a workaround.|עוד אין לי תיקון, אבל יש מעקף.
+prompt|A clear prompt gives you a better answer.|הנחיה ברורה נותנת תשובה טובה יותר.
+raise money|They raised money for their startup.|הם גייסו כסף לסטארטאפ שלהם.
+user|We have two hundred users so far.|יש לנו מאתיים משתמשים עד עכשיו.
+landlord|My landlord fixed the sink the same day.|בעל הבית תיקן את הכיור באותו יום.
+checking account|I'd like to open a checking account.|הייתי רוצה לפתוח חשבון עובר ושב.
+fee|Is there a monthly fee?|יש עמלה חודשית?
+prescription|The doctor gave me a prescription.|הרופא נתן לי מרשם.
+follow up|I'll follow up with you on Monday.|אחזור אליך בנושא ביום שני.
+strength|My biggest strength is solving problems.|החוזקה הכי גדולה שלי היא פתרון בעיות.
+salary range|What's the salary range for this job?|מה טווח השכר למשרה הזאת?
+trade-off|There's a trade-off between speed and quality.|יש פשרה בין מהירות לאיכות.
+compelling|She made a compelling argument.|היא הציגה טיעון משכנע.
+boil down to|It all boils down to money.|הכול מסתכם בכסף.
+pushback|We got some pushback from the team.|קיבלנו קצת התנגדות מהצוות.
+on the same page|I'm glad we're on the same page.|אני שמח שאנחנו מתואמים.`;
+
+// Hebrew for every dialogue line: lesson position, then the lines in order.
+const DIALOGUE_HE = `0|היי, אני מייק. במה אתה עובד?|אני עובד עם מחשבים. ומה איתך?|אני אח בבית חולים. אני גר בשכונה הזאת.
+1|מה אתה עושה עכשיו?|אני בדרך. אתה מחכה?|כן, אני מחפש שולחן.
+2|איך היה סוף השבוע שלך?|הלכתי למסיבה. נהניתי בטירוף!|יפה! הכרת מישהו?
+3|רוצה לתפוס משהו לאכול הערב?|אני בעניין. באיזו שעה?|אכתוב לך בשש.
+4|היי, מה אפשר להביא לך?|אפשר המבורגר בבקשה?|לשבת או לקחת?|לקחת, תודה.
+5|על מה אתה עובד?|אני בונה אפליקציית AI.|מגניב! מה היא עושה?|היא עוזרת לאנשים ללמוד אנגלית.
+6|יש בית קפה קרוב לכאן?|כן, יש כמה מקומות ברחוב הזה.|הם פתוחים עכשיו?|בעצם, היום יום ראשון. הם סגורים.
+7|אתה מתאמן?|כן, יום כן יום לא. האמת שאני הולך עכשיו לחדר הכושר.|כמה זמן לוקח להגיע לשם?|איזה עשר דקות. רוצה לבוא?
+8|היי, נראה לי שעוד לא נפגשנו. אני שרה.|היי, אני קינן. נעים להכיר.|מאיפה אתה?|אני במקור מישראל. בדיוק עברתי לכאן. ומה איתך?
+9|יש לך אחים או אחיות?|כן, יש לי אח גדול. אנחנו ממש קרובים.|איך הוא?|הוא סופר מצחיק. אנחנו מסתדרים מצוין.
+10|היי, אתה פנוי ביום שישי?|הייתי שמח, אבל אני לא יכול. נדחה לפעם אחרת?|בטח. מה עם יום ראשון?|יום ראשון נשמע טוב. נגיד בצהריים.
+11|בכנות, אני מרגיש שהסרט הזה מוערך יתר על המידה.|באמת? אני אהבתי אותו!|אני מבין את הנקודה שלך, אבל הוא היה ארוך מדי.|אוקיי, עם זה אני מסכים.
+12|מזג אוויר משוגע, אה?|נכון? אז איך אתה מכיר את מייק?|אנחנו עובדים יחד. ומה איתך?|למדנו יחד בבית הספר. בדיוק התעדכנו.
+13|היית פעם בדטרויט?|לא, אף פעם לא הייתי שם. ואתה?|כן, נסעתי בשנה שעברה. אהבתי מאוד.|כמה זמן אתה כבר גר כאן?
+14|לא תאמין מה קרה אתמול בלילה.|מה?|נהגתי הביתה כשהמכונית שלי פשוט נעצרה.|אין מצב! מה עשית?|בסוף הלכתי שעה ברגל.
+15|אני חייב ללכת. אני צריך לעבוד מוקדם מחר.|אתה עוד לא חייב ללכת, נכון?|כדאי. אולי אפספס את הרכבת.|אוקיי, תכתוב לי כשתגיע הביתה.
+16|איזה טלפון כדאי לי לקנות?|זה הרבה יותר טוב, אבל הוא יקר יותר.|זה שווה את זה?|בכנות, הזול יותר טוב פחות או יותר באותה מידה.
+17|אם היה לי יותר כסף, הייתי מתפטר מהעבודה.|מה היית עושה?|הייתי פותח חברה. ומה איתך?|הייתי מטייל, אלא אם כן היית נותן לי עבודה!
+18|אתה בסדר? אתה נראה לחוץ.|כן, אני פשוט מוצף. הלפטופ שלי קורס כל הזמן.|מבאס. אתה רוצה עזרה?|זה יהיה נהדר, כי אין לי מושג מה לעשות.
+19|אז הלכנו לאיבוד לשלוש שעות.|זה מזכיר לי את הטיול שלנו לסיאטל!|אה, סליחה, תמשיך.|לא, לא, אתה תגיד. אני רוצה לשמוע את זה.
+20|הרגע הפלתי את הקפה על הלפטופ.|וואו. יום שני שלך הולך נהדר.|כן, היום הכי טוב בעולם.|אני צוחק! אתה צריך מגבת?
+21|רוצה עוד משולש?|אני בסדר, תודה. אני קצת בלי כסף השבוע, דרך אגב.|טעות שלי, הייתי צריך לבחור מקום זול יותר.|לא, המקום הזה אחלה!
+22|אתה בא איתנו לסן דייגו?|אני מתלבט. זה יקר?|לא ממש. תכתוב לי כשתחליט.|אעשה את זה. טוב, אני עייף. בוא נסיים להיום.
+23|נחש במי נתקלתי היום?|במי?|במייק! הוא אמר שביטלו את המסיבה.|אוי לא. אתה עדיין יכול לאסוף אותי בשש?
+24|מה אתם הולכים לעשות הערב?|לא יודע. היינו צריכים לקבוע תוכניות.|תן לי להתקשר לסם. הוא טוב יותר בזה.|אוקיי, תודיע לי מה הוא אומר.
+25|מה הסרט האהוב עליך?|הממ, שאלה טובה. תן לי לחשוב.|קח את הזמן.|זה ההוא עם ה... מה המילה... הדבר המסתובב בסוף.
+26|האפליקציה קורסת כשאני מתחבר.|מוזר. אצלי זה עובד.|קלאסי. ציפיתי לראות את דף הבית.|אוקיי, אעלה תיקון. תוכל לעבור עליו?
+27|למה האתר היה למטה?|הייתה השבתה בענן.|אז ה-API לא הצליח לטפל בבקשות?|בעיקרון, כן. עכשיו הכול עובד.
+28|בניתי סוכן AI מאפס.|מגניב. מה הוא עושה?|הוא קורא את המיילים שלי וכותב תשובות.|הוא ממציא דברים לפעמים?|לפעמים, אז אני בודק הכול לפני שאני שולח.
+29|אז מה הסטארטאפ שלך עושה?|אנחנו עוזרים לצוותים קטנים לחסוך זמן על ידי אוטומציה של דוחות.|מת על זה. אתם מגייסים כסף?|עוד לא. בדיוק השקנו, אבל הכסף לא ייגמר לנו בקרוב.
+30|השקע במטבח לא עובד.|בדקת את המפסק?|כן, הוא קופץ כל הזמן.|כבה את החשמל. אולי יש חוט רופף.
+31|היי, אני מתקשר לגבי הדירה. היא עדיין פנויה?|כן. היא אלף וחמש מאות לחודש.|החשבונות כלולים?|רק מים. הפיקדון הוא שכירות של חודש.|אפשר לבוא לראות אותה מחר?
+32|תודה שהתקשרת. איך אפשר לעזור?|יש חיוב שאני לא מזהה.|אני מצטער על כך. תוכל לאמת את השם שלך?|בטח. אפשר לקבל החזר?|כן, זה ייקח שלושה עד חמישה ימים.
+33|הייתי רוצה לקבוע תור.|מה קורה?|יש לי חום מיום שני.|אוקיי. יש לך ביטוח?|כן. אתם מקבלים את זה?
+34|סליחה, איך מגיעים לקניון?|קח את האוטובוס ורד ברחוב פיין.|זה רחוק?|לא, איזה עשר דקות. דרך אגב, הכול במבצע היום.
+35|עדכון קצר: סיימתי את העיצוב, אבל אני תקוע עם ההתחברות.|רוצה שאציץ?|זה יהיה נהדר. המועד האחרון הוא יום שישי.|אוקיי. נתעדכן מחר.
+36|אז, ספר לי על עצמך.|אני עובד עם מחשבים, ואני בונה כלי AI.|ספר לי על בעיה שפתרת.|השרת שלנו קרס כל הזמן, אז מצאתי את הבאג ותיקנתי אותו.
+37|אני חושב ש-AI ייצור יותר עבודות משיהרוס.|אני מסכים במידה מסוימת. עם זאת, יהיו אנשים שיישארו מאחור.|מקובל, אבל זה נכון לכל טכנולוגיה.|בטח, אבל המהירות היא מה שמדאיג אותי.
+38|מה דעתך על התוכנית?|אני כן אוהב אותה. מה שמפריע לי הוא התזמון.|זה לא?|אולי אני טועה, אבל זה נראה קצת חפוז.
+39|בדיעבד, היינו צריכים לבדוק את זה יותר.|אם היינו בודקים, היינו מוצאים את הבאג.|רק להבהיר, אנחנו דוחים את ההשקה?|כן. זה מסתכם באיכות.
+40|איך החיים בארצות הברית?|אני עדיין מתרגל, אבל אני אוהב את זה.|דרך אגב, האנגלית שלך מצוינת.|תודה! פעם הייתי מתרגם הכול בראש. עברתי דרך ארוכה.`;
+</script><script>
+// Illustrated scenery, one per stage. scene(stage, progress 0..1) returns an SVG; the car drives west, right to left.
+const SCENES = (() => {
+  const palm = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-5 0Q6-70 22-128l9 3Q18-60 9 0Z" fill="#6b4a35"/><g fill="#0c5f49"><path d="M26-126Q-14-166-52-126-10-142 26-120Z"/><path d="M26-126Q66-170 104-122 64-142 26-120Z"/><path d="M26-126Q-22-134-40-84-14-116 28-118Z"/><path d="M26-126Q78-132 88-78 66-114 24-118Z"/><path d="M26-126Q20-176 58-186 38-160 30-122Z"/></g></g>`;
+  const cactus = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="#1f6b4c" stroke-linecap="round" stroke-width="20"><path d="M0 0V-110"/><path stroke-width="14" d="M0-42H-30V-76M0-58H30V-92"/></g>`;
+  const house = (x, c, r) => `<g transform="translate(${x} 0)"><path fill="${c}" d="M0 330V262H120V330Z"/><path fill="#0002" d="M76 330V262H120V330Z"/><path fill="${r}" d="M-14 266 60 212 134 266Z"/><path fill="#fff3c9" d="M16 278h26v24H16ZM84 278h22v24H84Z"/><path fill="#5b3428" d="M52 288h22v42H52Z"/></g>`;
+  const tower = (x, w, h, c) => `<path fill="${c}" d="M${x} 340v-${h}h${w}v${h}Z"/><path fill="#0002" d="M${x + w * .65} 340v-${h}h${w * .35}v${h}Z"/>` + Array.from({ length: Math.floor(h / 26) - 1 }, (_, i) => `<path fill="#ffe9a8" opacity=".85" d="M${x + 9} ${354 - h + i * 26}h${w * .18}v11h-${w * .18}ZM${x + w * .4} ${354 - h + i * 26}h${w * .18}v11h-${w * .18}Z"/>`).join("");
+  const S = [
+    ["#ffd9a0", "#ff9d7a", "#4d7a52", 930, `<path fill="#e58671" d="M0 340V262h70v-34h60v40h90v-60h50v70h110v-40h70v50h130v-72h60v60h120v-30h80v44h120v-56h70v36h170v70Z"/>` + tower(120, 74, 120, "#a5483f") + tower(208, 92, 196, "#8d3b45") + tower(312, 66, 146, "#b85a48") + `<path fill="#743043" d="M392 340V130l32-30 6-54 6 54 32 30v210Z"/><path fill="#ffe9a8" d="M412 150h36v10h-36Zm0 28h36v10h-36Zm0 28h36v10h-36Zm0 28h36v10h-36Z"/>` + tower(484, 84, 164, "#a5483f") + tower(580, 60, 104, "#c26a52") + `<g fill="none" stroke="#5d2a3c" stroke-width="6"><path d="M660 236Q760 330 840 170 940 330 1060 170 1130 300 1200 290" /><path stroke-width="16" d="M660 316H1200M840 340V160M1060 340V160"/><path stroke-width="2" d="M720 285v30M760 290v26M800 262v52M880 246v68M920 286v30M960 288v28M1000 262v52M1100 238v76"/></g>`],
+    ["#8fdcd6", "#ffe3b8", "#3f8f5f", 250, `<path fill="#4fb8b8" d="M0 290H1200v50H0Z"/><path fill="#fff6" d="M80 304h120v4H80Zm380 12h160v4H460Zm300-14h90v4h-90Z"/><path fill="#f58f86" d="M520 340V196h40v-26h60v26h40v144Z"/><path fill="#fff1dc" d="M520 226h140v12H520Zm0 40h140v12H520Zm0 40h140v12H520Z"/><path fill="#f7c65b" d="M690 340V222h120v118Z"/><path fill="#0f7f86" d="M706 240h88v18h-88Zm0 36h88v18h-88Z"/>` + palm(110, 344, 1.25) + palm(420, 344, .9) + palm(880, 344, 1.1) + palm(1060, 344, 1.4)],
+    ["#a9dcf2", "#fff0b8", "#c99a2e", 210, `<path fill="#8cbf6a" d="M0 300Q300 240 620 290T1200 270V340H0Z"/><path fill="#e3b63d" d="M0 326Q400 280 800 314T1200 304V340H0Z"/><path fill="#c23b30" d="M720 332V238l22-34 62-24 62 24 22 34v94Z"/><path fill="#8f261f" d="M820 332V186l46 18 22 34v94Z"/><path fill="#fff" d="M770 332v-64h60v64h-8l-44-56v56Zm18-104h28v22h-28Z"/><path fill="#d7dde0" d="M910 332V190q26-34 52 0v142Z"/><path fill="#a4afb5" d="M942 332V172q14 6 20 18v142Z"/><path fill="none" stroke="#7b5a3a" stroke-width="7" d="M330 332 352 196 374 332M338 286h28"/><g stroke="#fff" stroke-width="9" class="mill"><path d="M352 196V146M352 196l44 24M352 196l-44 24"/></g>`],
+    ["#ffc46b", "#ff8f5a", "#c8643a", 860, `<path fill="#e87850" d="M0 340V230h150l24 40h130l20-90h180l26 90h180l30-60h170l20 60h270v70Z"/><path fill="#a63d2f" d="M90 340 128 170H262L300 340ZM760 340 800 138H930L976 340Z"/><path fill="#7d2a2a" d="M214 340V170h48l38 170ZM880 340V138h50l46 202Z"/><path fill="#f0966a" d="M122 196h146l5 14H118ZM794 168h144l4 14H791Z"/>` + cactus(480, 346, 1) + cactus(620, 346, .65) + cactus(1080, 346, 1.15)],
+    ["#bfe3ef", "#ffd7b5", "#3c7a5d", 300, `<path fill="#6fa58b" d="M0 340V260Q120 190 260 262T520 270H900Q1040 170 1200 240V340Z"/><path fill="#2f7f9d" d="M0 300H1200V340H0Z"/><g fill="#d5402e"><path d="M330 340V92h16v26h22V92h16v248h-16V240h-22v100ZM346 140v20h22v-20Zm0 44v22h22v-22ZM820 340V92h16v26h22V92h16v248h-16V240h-22v100ZM836 140v20h22v-20Zm0 44v22h22v-22Z" fill-rule="evenodd"/><path d="M0 272H1200v12H0Z"/></g><path fill="none" stroke="#d5402e" stroke-width="6" d="M0 250Q230 250 357 96 597 420 847 96 980 260 1200 250"/><path stroke="#d5402e" stroke-width="2" d="M240 190v84M290 146v128M420 170v104M470 220v54M740 218v56M790 168v106M910 160v114M960 206v68"/><path fill="#fff" opacity=".75" d="M420 300q40-34 90-10 50-30 110 6 50-10 70 14H410Z"/>`],
+    ["#9ed8ef", "#fbe9c0", "#5a9a56", 960, `<path fill="#7fb87a" d="M0 300Q260 230 560 290T1200 260V340H0Z"/><g stroke="#8794a0" stroke-width="8"><path d="M586 332 604 170M694 332 676 170M640 332V170M594 262h92"/></g><path fill="#e9eef0" d="M580 176q-6-66 60-76 66 10 60 76Z"/><path fill="#c5d0d6" d="M650 176V101q56 14 50 75Z"/><path fill="#c23b30" d="M640 76 700 128H580Z"/>` + house(130, "#f3d38b", "#a5483f") + house(320, "#9cc7d8", "#3d5870") + house(780, "#f0a58d", "#6b3b3a") + house(980, "#fff1dc", "#35715a")],
+    ["#ff9f8a", "#ffd98f", "#d9b36b", 640, `<path fill="#c96a86" d="M80 340 330 130l40 16 44-18L700 340Z"/><path fill="#99466f" d="M370 146l44-18L700 340H430Z"/><path fill="#e98b74" d="M640 340Q820 210 1010 270T1200 262V340Z"/><path fill="#1f8a9c" d="M0 292H1200v48H0Z"/><path fill="#ffe7b0" opacity=".8" d="M560 298h160v5H560Zm30 14h100v5H590Zm-430-8h110v4H160Zm760 10h140v4H920Z"/>` + palm(90, 348, 1.45) + palm(200, 348, 1.05) + palm(1010, 348, 1.5)]
+  ];
+  const car = `<g class="car"><ellipse cx="62" cy="50" rx="62" ry="6" fill="#0004"/><path fill="#e4483a" d="M2 42Q0 24 18 22L36 6Q40 2 48 2H82Q90 2 96 8L108 20Q122 22 122 34V42Z"/><path fill="#b5301f" d="M2 34H122v8H2Z"/><path fill="#cdeef5" d="M30 21 43 9H62V21ZM68 9H82Q87 9 91 13L98 21H68Z"/><path fill="#ffe08a" d="M2 28h8v7H2Z"/><path fill="#8a5a34" d="M44-8h40V1H44Z"/><path fill="#f4c04d" d="M50-15h26v7H50Z"/><g fill="#1b2422"><circle cx="28" cy="43" r="11"/><circle cx="96" cy="43" r="11"/></g><g fill="#d6dde0"><circle cx="28" cy="43" r="5"/><circle cx="96" cy="43" r="5"/></g></g>`;
+  return (s, p = .5) => { const [a, b, g, sun, art] = S[s - 1], id = "sk" + s; return `<svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><path fill="url(#${id})" d="M0-1200H1200V340H0Z"/><circle cx="${sun}" cy="170" r="58" fill="#fff4cf"/>${art}<path fill="${g}" d="M0 332Q600 322 1200 334V420H0Z"/><path fill="#3a4240" d="M0 354H1200V412H0Z"/><path stroke="#ffc72c" stroke-width="5" stroke-dasharray="38 26" d="M0 384H1200"/><g transform="translate(${Math.round(720 - p * 360)} 350)">${car}</g></svg>`; };
+})();
+const STAGE_COLOR = ["", "#9a3a48", "#0f7f86", "#a87000", "#b0472e", "#2a6f8c", "#35715a", "#99466f"];
+</script><script>
+{
+// ---------- course data ----------
+const L = [], STG = [];
+for (const line of LESSONS_TEXT.trim().split("\n")) {
+  const k = line[0], v = line.slice(1).trim().split("|"), l = L.at(-1);
+  if (k == "#") { STG.push(+v[0]); L.push({ id: L.length, stage: +v[0], city: v[1], title: v[2], rule: v[3], ex: [], words: [], tip: "", talk: [], he: [], tasks: [], home: "" }); }
+  else if (k == "=") l.ex.push(v); else if (k == "+") l.words.push(v); else if (k == "!") l.tip = v[0]; else if (k == ">") l.talk.push(v[0]); else if (k == "~") l.home = v[0];
+  else if (k == "c") l.tasks.push([k, v[0], v[1], v[2], [v[1], ...v[3].split(";")]]);
+  else if (k == "l") l.tasks.push([k, "", v[0], v[1]]);
+  else l.tasks.push([k, v[0], v[1].split(" / ").join("|"), v[2]]);
+}
+DIALOGUE_HE.split("\n").forEach(x => { const [i, ...t] = x.split("|"); L[i].he = t; });
+const ORDER = ROUTE.split(",").map(x => { const i = parseInt(x); L[i].city = x.slice(x.indexOf(" ") + 1); return i; });
+const CTX = Object.fromEntries(CONTEXT.split("\n").map(x => { const [w, ...r] = x.split("|"); return [w, r]; }));
+// Every word is shown inside a sentence: its own, or the first one in the lesson that uses it.
+const context = (l, w) => CTX[w] || l.ex.find(x => x[0].toLowerCase().includes(w)) || (j => j >= 0 && [l.talk[j], l.he[j]])(l.talk.findIndex(x => x.toLowerCase().includes(w))) || (t => t && [t[2].split("|")[0], t[0] == "l" ? "" : t[1]])(l.tasks.find(t => t[0] != "c" && t[2].toLowerCase().includes(w))) || null;
+const STAGES = ["יסודות|לדבר על היום, אתמול ומחר", "שיחות יומיום|חברים, תוכניות, אוכל ודעות", "אנגלית בינונית|סיפורים, השוואות, תנאים ורגשות", "שיחה אמריקאית טבעית|הומור, סלנג ודיבור מהיר", "טכנולוגיה והייטק|קוד, שרתים, AI וסטארטאפים", "לחיות ולעבוד באמריקה|דירה, בנק, בריאות וצוות", "הדרך ל-C1|דיונים, ניואנסים ושטף"].map(x => x.split("|"));
+const LEVEL = s => s < 2 ? "A2" : s < 4 ? "B1" : s < 6 ? "B2" : "C1";
+const PLACEMENT = [["c", "He ___ coffee every day.", "drinks", "עם he מוסיפים s", ["drink", "drinks", "drinking"]], ["c", "I ___ him yesterday.", "met", "yesterday דורש עבר", ["meet", "met", "have met"]], ["c", "I'm broke =", "I have no money", "סלנג: בלי כסף", ["I have no money", "I am hurt", "I am tired"]], ["c", "Dan missed the bus, so he walked. Why did he walk?", "The bus left without him", "missed the bus = פספס את האוטובוס", ["He likes walking", "The bus left without him", "He was on the bus"]], ["c", "I ___ here since 2020.", "have lived", "since עם Present Perfect", ["live", "have lived", "am living"]], ["c", "If I had money, I ___ travel.", "would", "תנאי דמיוני", ["will", "would", "did"]], ["l", "", "Where are you going tonight?", "שאלה בהווה מתמשך"], ["t", "אני לא יודע איפה הוא גר", "I don't know where he lives", "בשאלה עקיפה אין does"]];
+
+// ---------- saved state (same keys as earlier versions) ----------
+let d = { done: {}, cards: {}, miss: [], log: [], days: [], lvl: "", fin: {}, xp: 0, today: {}, mute: 0, ts: 0 };
+try { d = { ...d, ...JSON.parse(localStorage.rtae || "{}") }; } catch {}
+const C = {}; let cloud = null, timer;
+const use = n => Promise.resolve(window.claude?.use?.(n)).catch(() => null);
+const put = () => { try { localStorage.rtae = JSON.stringify(d); } catch {} };
+const save = () => { d.ts = Date.now(); put(); if (cloud) { clearTimeout(timer); timer = setTimeout(() => cloud.set({ json: JSON.stringify(d) }).catch(() => {}), 1500); } };
+const day = (o = 0) => { const t = new Date; t.setDate(t.getDate() - o); return t.toLocaleDateString("en-CA"); };
+const touch = k => { if (!d.days.includes(day())) d.days.push(day()); if (d.today.day != day()) d.today = { day: day() }; if (k) d.today[k] = 1; save(); };
+const streak = () => { let n = 0, i = d.days.includes(day()) ? 0 : 1; while (d.days.includes(day(i++))) n++; return n; };
+const isDone = i => d.done[i] >= 80, passed = s => d.fin[s] >= 80;
+const isOpen = i => { const k = ORDER.indexOf(i), q = ORDER[k - 1]; return !k || d.done[i] != null || passed(STG[i]) || (STG[q] == STG[i] ? isDone(q) : passed(STG[q])); };
+const nextStop = () => { for (let s = 1; s <= 7; s++) { if (passed(s)) continue; const i = ORDER.find(i => STG[i] == s && !isDone(i)); return i == null ? { s, final: 1 } : { s, i }; } return null; };
+const due = () => Object.entries(d.cards).filter(([, c]) => c.due <= day());
+
+// ---------- small helpers ----------
+const M = document.getElementById("m"), $ = q => M.querySelector(q), $$ = q => M.querySelectorAll(q);
+const esc = s => String(s).replace(/[&<>"]/g, c => "&#" + c.charCodeAt(0) + ";"), en = s => `<span class="e">${esc(s)}</span>`;
+const shuffle = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+const norm = s => s.toLowerCase().replace(/[’`]/g, "'").replace(/\bcan't\b/g, "cannot").replace(/\bwon't\b/g, "will not").replace(/n't\b/g, " not").replace(/'m\b/g, " am").replace(/'re\b/g, " are").replace(/'ll\b/g, " will").replace(/'ve\b/g, " have").replace(/\b(it|he|she|that|what|where|there|who|how)'s\b/g, "$1 is").replace(/\bcan not\b/g, "cannot").replace(/\bgonna\b/g, "going to").replace(/\bwanna\b/g, "want to").replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ").trim();
+const say = (t, r = .95) => { const lines = t.split("\n"); if (C.tts) C.tts.speak(lines.map((x, i) => ({ text: x, voice: i % 2 ? "rounded" : "airy" })), { rate: Math.max(.7, r), language: "en" }).catch(e => { if (["unavailable", "upstream_error", "rate_limited"].includes(e?.code)) browserSay(lines, r); }); else browserSay(lines, r); };
+const stopB = document.getElementById("stop");
+const browserSay = (lines, r) => { const s = window.speechSynthesis; if (!s) return; s.cancel(); const v = s.getVoices().filter(x => /^en[-_]US/.test(x.lang)), best = [...v.filter(x => /Natural|Google|Samantha|Aria|Guy|Alex/.test(x.name)), ...v]; stopB.hidden = false; lines.forEach((x, i) => { const u = new SpeechSynthesisUtterance(x); u.lang = "en-US"; u.rate = r; const w = best[i % 2 && best[1] ? 1 : 0]; if (w) u.voice = w; if (i % 2) u.pitch = .85; if (i == lines.length - 1) u.onend = u.onerror = () => { if (!s.pending) stopB.hidden = true; }; s.speak(u); }); };
+stopB.onclick = () => { window.speechSynthesis?.cancel(); C.tts?.stop().catch(() => {}); stopB.hidden = true; };
+const play = (t, label = "השמע", r = "") => `<button class="o s" data-say="${esc(t)}" data-r="${r}">${label}</button>`;
+document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (b) say(b.dataset.say, +b.dataset.r || .95); });
+let ac; const tone = (...f) => { if (d.mute) return; try { ac ??= new AudioContext; f.forEach((x, i) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .1; o.frequency.value = x; o.type = "triangle"; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .22); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .24); }); } catch {} };
+const party = () => { tone(523, 659, 784, 1047); for (let i = 0; i < 46; i++) { const x = document.createElement("i"); x.className = "cf"; x.style.cssText = `left:${Math.random() * 100}%;background:${["#ffc72c", "#e4483a", "#00694a", "#2a8fb0"][i % 4]};animation-delay:${Math.random() * .7}s`; document.body.append(x); setTimeout(() => x.remove(), 3300); } };
+const listen = (ok, no) => { const R = window.SpeechRecognition || window.webkitSpeechRecognition; if (!R) return no("הדפדפן הזה לא מזהה דיבור. אמור בקול והשווה להשמעה, או פתח בכרום."); try { const r = new R; r.lang = "en-US"; r.onresult = e => ok(e.results[0][0].transcript); r.onerror = e => no(e.error == "no-speech" ? "לא שמעתי כלום. נסה שוב, קרוב יותר למיקרופון." : "אין גישה למיקרופון. אשר אותו בדפדפן, או אמור בקול בלי הקלטה."); r.start(); } catch { no("אין גישה למיקרופון כאן."); } };
+
+// ---------- pages ----------
+function home() {
+  const n = nextStop(), s = n?.s || 7, l = n && L[n.i], inS = ORDER.filter(i => STG[i] == s), p = inS.filter(isDone).length / inS.length;
+  const h = new Date().getHours(), hi = h < 5 ? "לילה טוב" : h < 12 ? "בוקר טוב" : h < 18 ? "היי" : "ערב טוב", t = d.today.day == day() ? d.today : {}, c = due().length;
+  const link = !d.lvl ? "#test" : !n ? "#chat" : n.final ? "#final-" + s : "#lesson-" + n.i;
+  const todo = [["lesson", link, n?.final ? "מבחן שלב " + s : l ? "שיעור: " + esc(l.title) : "שיחה חופשית", "כ-20 דקות"], ["cards", "#words", c ? `חזרה על ${c} מילים` : "המילים שלך מעודכנות", "5 דקות"], ["fix", "#mistakes", d.miss.length ? `לתקן ${d.miss.length} טעויות` : "אין טעויות פתוחות", "5 דקות"], ["chat", "#chat", "שיחה אחת באנגלית", "10 דקות"]];
+  M.innerHTML = `<section class="hero">${SCENES(s, p)}<div><h1>${hi}, קינן</h1><p>${!d.lvl ? "הנסיעה מתחילה בבוסטון ונגמרת בהוואי. קודם נבדוק מאיפה אתה יוצא." : !n ? "עברת את כל המסלול. עכשיו רק מדברים." : n.final ? `סיימת את כל התחנות בשלב ${s}. נשאר המבחן.` : `התחנה הבאה: <b class="e">${esc(l.city)}</b><br>${esc(l.title)}`}</p><div class="row"><a class="btn" href="${link}">${!d.lvl ? "למבחן הרמה, 5 דקות" : !n ? "לשיחה" : n.final ? "למבחן השלב" : "יוצאים לדרך"}</a>${d.lvl ? "" : '<a class="btn o" href="#map">קודם אציץ במפה</a>'}</div></div></section>
+<div class="w"><div class="two"><section><h2>היום שלך</h2><ul class="todo">${todo.map(([k, a, x, m]) => { const ok = t[k] || k == "cards" && !c && Object.keys(d.cards).length; return `<li class="${ok ? "d" : ""}"><a href="${a}"><i>${ok ? "✓" : ""}</i><span>${x}<small>${ok ? "נעשה היום" : m}</small></span></a></li>`; }).join("")}</ul><p>רוצה 90 דקות מלאות? הוסף שיעור שני ופרק של סדרה באנגלית.</p></section>
+<section><h2>איפה אתה עומד</h2><div class="nums"><div><b>${d.lvl || "?"}</b>רמה משוערת</div><div><b>${streak()}</b>ימים ברצף</div><div><b>${d.xp}</b>נקודות</div><div><b>${ORDER.filter(isDone).length}/${L.length}</b>ערים</div><div><b>${Object.values(d.cards).filter(x => x.box > 1).length}</b>מילים שזכרת</div></div>${[["B1", [1, 2, 3]], ["B2", [4, 5, 6]], ["C1", [7]]].map(([a, g]) => { const f = ORDER.filter(i => g.includes(STG[i])), q = Math.round(f.filter(i => isDone(i) || passed(STG[i])).length / f.length * 100); return `<p>לקראת ${a}: ${q}%</p><div class="bar"><i style="width:${q}%"></i></div>`; }).join("")}<p><small>האחוזים מודדים את הקורס, לא תעודה רשמית.</small></p></section></div>
+${d.log.length ? `<h2>ציונים אחרונים</h2>${d.log.slice(-6).reverse().map(x => `<div class="ex"><span>${esc(x)}</span></div>`).join("")}` : ""}</div>`;
+}
+function map() {
+  const n = nextStop();
+  M.innerHTML = STAGES.map(([t, sub], k) => { const s = k + 1, ids = ORDER.filter(i => STG[i] == s), fo = s == 1 || passed(s - 1);
+    return `<section style="--c:${STAGE_COLOR[s]}"><div class="hero sm">${SCENES(s, ids.filter(isDone).length / ids.length)}<div><div class="plate"><h2>${s}. ${t}</h2><p>${sub}. רמה ${LEVEL(s)}</p></div></div></div><div class="w n"><ol class="road">${ids.map(i => { const l = L[i], o = isOpen(i), st = `<span class="st ${isDone(i) ? "done" : n?.i == i ? "now" : ""}">${isDone(i) ? en(l.city) : ORDER.indexOf(i) + 1}</span><span><b>${en(l.city)}</b>${esc(l.title)}${d.done[i] != null ? `, ציון ${d.done[i]}` : ""}</span>`; return `<li>${o ? `<a href="#lesson-${i}">${st}</a>` : `<span class="stop lock">${st}</span>`}</li>`; }).join("")}</ol><div class="row">${fo ? `<a class="btn yb" href="#final-${s}">מבחן שלב ${s}${d.fin[s] != null ? `, ציון ${d.fin[s]}` : ""}</a>` : `<button disabled>מבחן שלב ${s} נעול</button>`}<span>${passed(s) ? "עברת!" : fo ? "כבר יודע את החומר? עבור את המבחן וקפוץ קדימה." : "נפתח אחרי מבחן השלב הקודם."}</span></div></div></section>`; }).join("");
+}
+function lesson(i) {
+  const l = L[i]; if (!l || !isOpen(i)) return void (location.hash = "map");
+  let step = 0, si = 0; const lines = [...l.ex.map(x => x[0]), ...l.talk];
+  const steps = [
+    () => `<div class="sign"><h2 class="e">${esc(l.city)}</h2><p style="margin:8px auto">${esc(l.title)}</p></div><h2>הרעיון</h2><p>${esc(l.rule)}</p>${l.ex.map(x => `<div class="ex"><div><div class="e">${esc(x[0])}</div>${esc(x[1])}</div>${play(x[0])}</div>`).join("")}`,
+    () => `<h1>המילים של השיעור</h1><p>כל מילה מגיעה עם משפט. הקשב, וחזור בקול.</p>${l.words.map(w => { const c = context(l, w[0]); return `<div class="word"><b class="e">${esc(w[0])}</b> <span>(${esc(w[1])})</span><br>${esc(w[2])}${c ? `<div class="e" style="margin-top:6px">${esc(c[0])}</div>${esc(c[1] || "")}` : ""}<div>${play(c ? w[0] + ".\n" + c[0] : w[0])}</div></div>`; }).join("")}`,
+    () => `<h1>שומעים שיחה</h1><p>קודם רק הקשב. אחר כך חשוף את הטקסט, ולחץ על שורה כדי לשמוע אותה שוב.</p><div class="row">${play(l.talk.join("\n"), "השמע שיחה")}${play(l.talk.join("\n"), "לאט", .7)}${play(l.talk.join("\n"), "מהר", 1.25)}</div><div class="talk hid nohe" id="tk">${l.talk.map((x, j) => `<button class="${j % 2 ? "me" : ""}" data-say="${esc(x)}"><span class="en">${esc(x)}</span><small>${esc(l.he[j])}</small></button>`).join("")}</div><div class="row"><button class="o s" id="tx">הצג אנגלית</button><button class="o s" id="th">הצג עברית</button></div><h2>ככה אמריקאים מדברים</h2><div class="tip"><p>${esc(l.tip)}</p></div>`,
+    () => `<h1>עכשיו אתה</h1><p>הקשב, אמור את המשפט, ובדוק אילו מילים נשמעו ברור.</p><div class="sign"><p class="e q" id="sp" style="text-align:center;margin:auto"></p></div><div class="row"><button class="o" id="hear">השמע</button><button class="yb" id="mic">הקלט אותי</button><button class="o" id="ns">משפט אחר</button></div><div class="fb" id="mo" role="status"></div>`
+  ];
+  const draw = () => {
+    M.innerHTML = `<div class="w n"><div class="steps" role="img" aria-label="צעד ${step + 1} מתוך 5">${[0, 1, 2, 3, 4].map(k => `<i class="${k <= step ? "on" : ""}"></i>`).join("")}</div>${steps[step]()}<div class="row">${step ? '<button class="o" id="pv">חזרה</button>' : ""}<button id="nx">${["למילים", "לשיחה", "לדיבור", "לתרגול"][step]}</button></div></div>`;
+    scrollTo(0, 0);
+    if (step) $("#pv").onclick = () => { step--; draw(); };
+    $("#nx").onclick = () => { if (step == 1) { l.words.forEach(w => d.cards[w[0]] ??= { box: 0, due: day() }); save(); } if (step < 3) { step++; draw(); } else practice(l); };
+    if (step == 2) { $("#tx").onclick = e => e.target.textContent = $("#tk").classList.toggle("hid") ? "הצג אנגלית" : "הסתר אנגלית"; $("#th").onclick = e => e.target.textContent = $("#tk").classList.toggle("nohe") ? "הצג עברית" : "הסתר עברית"; }
+    if (step == 3) { const o = $("#mo"), show = () => { $("#sp").textContent = lines[si % lines.length]; o.textContent = ""; }; show(); $("#ns").onclick = () => { si++; show(); }; $("#hear").onclick = () => say(lines[si % lines.length]);
+      $("#mic").onclick = () => { const want = norm(lines[si % lines.length]).split(" "); o.textContent = "מקשיב לך..."; listen(h => { const g = norm(h).split(" "), ms = want.filter(w => !g.includes(w)); o.innerHTML = `<strong>${Math.round((1 - ms.length / want.length) * 100)}% מהמילים זוהו</strong><br>שמעתי: ${en(h)}<br>${ms.length ? "תרגל שוב: " + en(ms.join(", ")) : "כל המילים נשמעו ברור."}`; if (!ms.length) tone(660, 880); touch(); }, t => o.textContent = t); }; }
+  };
+  draw();
+}
+function practice(l) {
+  const vocab = shuffle(l.words).slice(0, 2).map(w => ["c", `איך אומרים: ${w[2]}?`, w[0], `${w[0]} = ${w[2]}`, l.words.map(x => x[0])]);
+  run([...vocab, ...l.tasks], l.title, p => {
+    const first = !isDone(l.id); d.done[l.id] = Math.max(d.done[l.id] || 0, p); if (p >= 80) touch("lesson"); else touch(); save();
+    const n = nextStop();
+    M.innerHTML = `<div class="w n" style="text-align:center;--c:${STAGE_COLOR[l.stage]}">${p >= 80 ? `<div class="stamp">${en(l.city)}<small>${p}</small></div><h1>${first ? "חותמת חדשה בדרכון" : "חיזקת את השיעור"}</h1>` : `<h1>ציון ${p}. כמעט שם</h1><p style="margin:auto">החותמת מחכה בציון 80. חזור על ההסבר ונסה שוב, הטעויות שלך נשמרו.</p>`}<div class="tip" style="text-align:start;margin:20px 0"><p><b>לקחת הביתה:</b> ${esc(l.home)}</p></div><div class="row" style="justify-content:center">${p >= 80 && n ? `<a class="btn" href="${n.final ? "#final-" + n.s : "#lesson-" + n.i}">${n.final ? "למבחן השלב" : "לתחנה הבאה: " + en(L[n.i].city)}</a>` : p < 80 ? `<button id="ag">שוב מההתחלה</button>` : ""}<a class="btn o" href="#home">לעמוד הבית</a></div></div>`;
+    if ($("#ag")) $("#ag").onclick = () => lesson(l.id); if (p >= 80) party();
+  });
+}
+const result = (title, p, text, links) => { M.innerHTML = `<div class="w n"><h1>${title}</h1><div class="nums"><div><b>${p}</b>ציון</div></div><p>${text}</p><div class="row">${links}</div></div>`; };
+const HOME = '<a class="btn o" href="#home">לעמוד הבית</a>';
+function place() { run(PLACEMENT, "מבחן רמה", p => { d.lvl = p < 40 ? "A1+" : p < 80 ? "A2" : "B1"; save(); result("הרמה המשוערת שלך: " + d.lvl, p, d.lvl == "B1" ? "אתה חזק בבסיס. נסה את מבחן שלב 1, ואם תעבור תקפוץ ישר לשיחות יומיום." : "נתחיל מהיסודות, בקצב טוב. זה מבחן קצר של קריאה, כתיבה והקשבה. הדיבור לא נמדד בו.", `<a class="btn" href="${d.lvl == "B1" ? "#final-1" : "#lesson-" + ORDER[0]}">${d.lvl == "B1" ? "למבחן שלב 1" : "לשיעור הראשון"}</a>${HOME}`); }, 1); }
+function final(s) { if (s > 1 && !passed(s - 1)) return void (location.hash = "map"); const ls = ORDER.filter(i => STG[i] == s).map(i => shuffle(L[i].tasks)); run(shuffle(ls.flatMap(x => x.slice(0, 2)).concat(shuffle(ls.flatMap(x => x.slice(2)))).slice(0, 14)), "מבחן שלב " + s, p => { d.fin[s] = Math.max(d.fin[s] || 0, p); if (p >= 80) touch("lesson"); save(); result(p >= 80 ? `שלב ${s} מאחוריך` : "עוד סיבוב אחד", p, p >= 80 ? s < 7 ? "הבא בתור: " + STAGES[s][0] + "." : "הגעת עד הוואי. עכשיו רק מדברים." : "צריך 80 כדי להמשיך. הטעויות שלך כבר מחכות לתרגול.", (p >= 80 ? '<a class="btn" href="#map">למפה</a>' : '<a class="btn" href="#mistakes">לתרגל את הטעויות</a>') + HOME); if (p >= 80) party(); }, 1); }
+
+// ---------- exercise runner: only first tries score, and a missed question returns at the end ----------
+const PRAISE = ["Nice!", "You got it!", "Nailed it!", "Exactly!", "There you go!", "Well done!"];
+function run(qs, title, end, test) {
+  const q = qs.map(x => ({ x, first: 1 })); let good = 0, combo = 0, seen = 0;
+  const next = () => {
+    if (!q.length) { const p = Math.round(good / qs.length * 100); d.log.push(`${day()}: ${title}, ${p}`); d.log = d.log.slice(-60); touch(); return end(p); }
+    const c = q.shift(), [t, pr, an, why] = c.x, A = an.split("|"), op = c.x[4] && shuffle(c.x[4]), words = shuffle(A[0].split(" ")); let pick = [], tries = 0; seen++;
+    M.innerHTML = `<div class="w n"><p>${esc(title)}${combo > 2 ? `, ${combo} ברצף!` : ""}</p><div class="bar"><i style="width:${(seen - 1) / (seen + q.length) * 100}%"></i></div><p style="margin-top:22px">${{ c: "בחר את התשובה", b: "סדר את המילים למשפט", t: "תרגם לאנגלית", l: "הקשב וכתוב מה שמעת" }[t]}${c.first ? "" : ". ננסה שוב את זו"}</p>${pr ? `<p class="q" dir="auto">${esc(pr)}</p>` : ""}${t == "l" ? `<div class="row">${play(an)}${play(an, "לאט", .65)}</div>` : ""}<div id="a"></div><div class="fb" id="r" role="status"></div></div>`;
+    scrollTo(0, 0); const a = $("#a"), r = $("#r");
+    const fin = (ok, v) => { a.innerHTML = t == "c" ? "" : a.innerHTML; a.querySelectorAll("button,input").forEach(x => x.disabled = true); r.className = "fb " + (ok ? "ok" : "no"); r.innerHTML = `<strong ${ok ? 'class="e"' : ""}>${ok ? PRAISE[seen % PRAISE.length] : "לא הפעם"}</strong><br>${ok ? "" : `כתבת: ${en(v)}<br>הנכון: `}<b>${en(A[0])}</b><br>${esc(why)}<div class="row"><button id="nx">הבא</button>${play(A[0])}</div>`; $("#nx").onclick = next; $("#nx").focus(); };
+    const check = v => {
+      if (A.some(z => norm(z) == norm(v))) { if (c.first && !tries) { good++; combo++; d.xp += 10; } tone(660, 880); if (c.fix) d.miss = d.miss.filter(m => m[2] != an); fin(1); }
+      else { combo = 0; tone(220); if (!test && !tries++ && t != "c") { const w = norm(v).split(" "), z = norm(A[0]).split(" "), k = z.findIndex((y, j) => y != w[j]); r.className = "fb no"; r.innerHTML = `<strong>קרוב. נסה שוב</strong><br>בדוק מהמילה ה-${(k < 0 ? z.length : k) + 1} והלאה.<br>רמז: ${esc(why)}`; pick = []; draw(v); } else { if (!d.miss.some(m => m[2] == an)) d.miss.push(c.x); if (!test) q.push({ x: c.x, fix: c.fix }); fin(0, v); } }
+      save();
+    };
+    const draw = (old = "") => {
+      if (t == "c") a.innerHTML = `<div class="opts">${op.map(o => `<button class="o" dir="auto" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+      else if (t == "b") a.innerHTML = `<div class="build e">${pick.map((j, k) => `<button class="s" data-k="${k}">${esc(words[j])}</button>`).join("")}</div><div class="row e">${words.map((w, j) => `<button class="o" data-j="${j}" ${pick.includes(j) ? "disabled" : ""}>${esc(w)}</button>`).join("")}</div><button id="s" ${pick.length < words.length ? "disabled" : ""}>בדוק</button>`;
+      else a.innerHTML = `<form><input id="in" class="e" aria-label="התשובה באנגלית" placeholder="Type in English" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(old)}"><button>בדוק</button></form>`;
+      a.querySelectorAll("[data-v]").forEach(b => b.onclick = () => check(b.dataset.v));
+      a.querySelectorAll("[data-j]").forEach(b => b.onclick = () => { pick.push(+b.dataset.j); draw(); });
+      a.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { pick.splice(+b.dataset.k, 1); draw(); });
+      if (t == "b") $("#s").onclick = () => check(pick.map(j => words[j]).join(" "));
+      const f = a.querySelector("form"); if (f) { f.onsubmit = e => { e.preventDefault(); if ($("#in").value.trim()) check($("#in").value); }; $("#in").focus(); }
+    };
+    if (title == "תרגול טעויות") c.fix = 1; draw();
+  };
+  next();
+}
+document.addEventListener("keydown", e => { if (/^[1-4]$/.test(e.key) && e.target.tagName != "INPUT") $$("[data-v]")[e.key - 1]?.click(); });
+
+// ---------- flashcards ----------
+function cards() {
+  const c = due()[0];
+  if (!c) { M.innerHTML = `<div class="w n"><h1>המילים שלך</h1><p>${Object.keys(d.cards).length ? "סיימת להיום. המילים יחזרו בדיוק לפני שתשכח אותן." : "המילים מכל שיעור יגיעו לכאן, כל אחת עם המשפט שלה."}</p>${Object.entries(d.cards).map(([w, x]) => { const v = L.flatMap(l => l.words).find(v => v[0] == w); return v ? `<div class="ex"><div><div class="e">${esc(w)}</div>${esc(v[2])}</div><span>${x.box > 1 ? "זכור" : "בלמידה"}</span></div>` : ""; }).join("")}<div class="row">${HOME}</div></div>`; return; }
+  const l = L.find(l => l.words.some(w => w[0] == c[0])); if (!l) { delete d.cards[c[0]]; save(); return cards(); }
+  const v = l.words.find(w => w[0] == c[0]), x = context(l, v[0]);
+  M.innerHTML = `<div class="w n"><p>נשארו ${due().length}</p><div class="flash"><div id="b"><p class="q">${esc(v[2])}</p>${x?.[1] ? `<p>${esc(x[1])}</p>` : ""}<p>אמור את זה באנגלית, ואז הפוך.</p><button id="w">הפוך כרטיס</button></div></div></div>`;
+  $("#w").onclick = () => { $("#b").innerHTML = `<b class="e">${esc(v[0])}</b><p>(${esc(v[1])})</p>${x ? `<p class="e" style="text-align:center">${esc(x[0])}</p>` : ""}<div class="row" style="justify-content:center">${play(x ? v[0] + ".\n" + x[0] : v[0])}<button id="z" class="o">שכחתי</button><button id="y">ידעתי</button></div>`; const g = k => { const s = d.cards[v[0]]; s.box = k ? Math.min(s.box + 1, 5) : 0; s.due = day(-(k ? [1, 1, 3, 7, 14, 30][s.box] : 1)); if (k) { d.xp += 2; tone(660, 880); } touch(due().length ? "" : "cards"); cards(); }; $("#y").onclick = () => g(1); $("#z").onclick = () => g(0); };
+}
+
+// ---------- mistakes ----------
+function miss() {
+  const g = {}; d.miss.forEach(m => { const l = L.find(l => l.tasks.some(x => x[2] == m[2]) || l.words.some(w => w[0] == m[2])); if (l) g[l.id] = (g[l.id] || 0) + 1; });
+  M.innerHTML = `<div class="w n"><h1>הטעויות שלי</h1>${d.miss.length ? `<p>כל טעות נשארת כאן עד שתענה עליה נכון.</p><div class="row"><button id="t">תרגל ${Math.min(d.miss.length, 10)} טעויות</button>${C.sample ? '<button id="ai" class="yb">תרגילים חדשים מהטעויות</button>' : ""}</div>` : "<p>אין טעויות פתוחות. כשתטעה בתרגול, השאלה תגיע לכאן.</p>"}<p id="r" role="status"></p>${Object.entries(g).filter(x => x[1] > 1).map(([i, n]) => `<div class="ex"><span>טעית ${n} פעמים בנושא: <b>${esc(L[i].title)}</b></span><button class="o s" data-w="${i}">חיזוק</button></div>`).join("")}${d.miss.map(m => `<div class="ex"><div><b dir="auto">${esc(m[1] || "הקשבה")}</b><br>${esc(m[3])}</div></div>`).join("")}</div>`;
+  const back = p => { touch("fix"); result("התרגול הסתיים", p, d.miss.length ? `נשארו ${d.miss.length} טעויות פתוחות.` : "ניקית את כל הרשימה.", `<a class="btn" href="#mistakes">לרשימה</a>${HOME}`); };
+  if (d.miss.length) $("#t").onclick = () => run(d.miss.slice(0, 10), "תרגול טעויות", back);
+  $$("[data-w]").forEach(b => b.onclick = () => run(L[b.dataset.w].tasks, "חיזוק: " + L[b.dataset.w].title, back));
+  if ($("#ai")) $("#ai").onclick = async e => { const o = $("#r"), b = e.target; b.disabled = true; o.textContent = "כותב לך תרגילים..."; try { const x = await C.sample.json("Create 6 NEW multiple-choice American English exercises for a Hebrew speaker, level " + (d.lvl || "A2") + ", on the same concepts as these mistakes: " + JSON.stringify(d.miss.slice(-8).map(m => [m[1], m[2], m[3]])) + '. Return only a JSON array of {"q":"sentence with ___","a":"correct","w":["wrong","wrong"],"why":"short explanation in Hebrew"}. Exactly one option may be correct.', { cache: false }); const q = (Array.isArray(x) ? x : []).filter(z => z && z.q && z.a && Array.isArray(z.w) && z.w.length).map(z => ["c", String(z.q), String(z.a).replaceAll("|", " "), String(z.why || ""), [z.a, ...z.w].map(String)]); if (!q.length) throw 0; if (b.isConnected) run(q, "תרגול אישי", back); } catch { o.textContent = "לא הצלחתי ליצור תרגילים כרגע. נסה שוב עוד מעט."; b.disabled = false; } };
+}
+
+// ---------- AI conversation (only inside claude.ai) ----------
+const SC = [["מסיבה", "Small talk with a new friend at a party"], ["מסעדה", "Ordering at a busy restaurant"], ["דירה", "A phone call about renting an apartment"], ["פרויקט AI", "Talking with a developer about an AI project"], ["ישיבת צוות", "A team meeting at work"], ["ויכוח ידידותי", "A friendly debate about technology"]];
+function chat() {
+  const n = nextStop(), l = L[n?.i ?? ORDER.findLast(isDone) ?? ORDER[0]], S = [["השיעור שלך: " + l.title, `A casual chat that naturally practices this lesson: ${l.ex.map(x => x[0]).join(" ")} Try to use: ${l.words.map(w => w[0]).join(", ")}`], ...SC];
+  if (!C.sample) { M.innerHTML = `<div class="w n"><h1>שיחה עם AI</h1><p>השיחה עובדת כשהאתר פתוח מהקישור ב-claude.ai ואתה מחובר, גם בכרום. אם אתה שם עכשיו, היא תופיע תוך כמה שניות.</p><h2>בינתיים, לבד</h2><p>בחר שיחה מהשיעור ושחק בקול את שני הצדדים.</p><div class="row"><a class="btn" href="#lesson-${l.id}">לשיעור</a>${HOME}</div></div>`; return; }
+  M.innerHTML = `<div class="w n"><h1>עם מי מדברים היום?</h1><p>כתוב או דבר באנגלית. אם תטעה, תקבל תיקון קצר בעברית.</p><div class="opts">${S.map((x, i) => `<button class="${i ? "o" : ""}" data-c="${i}">${esc(x[0])}</button>`).join("")}</div></div>`;
+  $$("[data-c]").forEach(b => b.onclick = () => talk(...S[b.dataset.c]));
+}
+function talk(name, sc) {
+  const h = [{ role: "user", content: `Role-play: ${sc}. You are a friendly American talking to a Hebrew speaker, level ${d.lvl || "A2"}. Use natural American English at that level, 1-3 short sentences, be warm and a little funny, and end with a question. If my last message has a mistake, add a final line starting with "תיקון:" giving the corrected sentence and a short reason in Hebrew. Plain text only. Start now.` }];
+  M.innerHTML = `<div class="w n"><h1>${esc(name)}</h1><div class="talk" id="lg" aria-live="polite"></div><p id="r" role="status"></p><form id="cf"><input id="ci" class="e" aria-label="הודעה באנגלית" placeholder="Say something..." autocomplete="off"><div class="row"><button>שלח</button><button type="button" id="cm" class="yb">דבר</button><a class="btn o" href="#chat">החלף שיחה</a></div></form></div>`;
+  let busy = false; const r = $("#r"), lg = $("#lg");
+  const add = (t, me) => { const x = document.createElement("div"); x.className = me ? "me" : ""; const [e, f] = t.split("תיקון:"); x.textContent = e.trim(); if (f) { const s = document.createElement("small"); s.dir = "auto"; s.textContent = "תיקון: " + f.trim(); x.append(s); } if (!me) { const b = document.createElement("button"); b.className = "o s"; b.textContent = "השמע"; b.dataset.say = e.trim(); b.style.cssText = "display:block;margin-top:8px"; x.append(b); } lg.append(x); x.scrollIntoView({ block: "nearest" }); };
+  const ask = async () => { busy = true; r.textContent = "מקליד..."; try { const x = await C.sample(h, { cache: false }); h.push({ role: "assistant", content: x.text }); add(x.text); r.textContent = ""; } catch { r.textContent = "אין תשובה כרגע. לחץ שלח כדי לנסות שוב."; } busy = false; };
+  $("#cf").onsubmit = e => { e.preventDefault(); if (busy) return; if (h.at(-1).role == "user") return ask(); const v = $("#ci").value.trim(); if (!v) return; $("#ci").value = ""; h.push({ role: "user", content: v }); add(v, 1); d.xp += 5; touch(h.length > 6 ? "chat" : ""); ask(); };
+  $("#cm").onclick = () => { r.textContent = "מקשיב לך..."; listen(t => { $("#ci").value = t; r.textContent = "בדוק ולחץ שלח."; }, t => r.textContent = t); }; ask();
+}
+
+// ---------- navigation: the browser's Back button works ----------
+const PAGES = { home: ["בית", home], map: ["מפה", map], words: ["מילים", cards], mistakes: ["טעויות", miss], chat: ["שיחה", chat], test: ["מבחן רמה", place] };
+const nav = document.getElementById("n"); nav.innerHTML = Object.entries(PAGES).map(([k, v]) => `<a href="#${k}">${v[0]}</a>`).join("");
+const route = () => { const [p, x] = location.hash.slice(1).split("-"); stopB.hidden || stopB.click(); nav.querySelectorAll("a").forEach(a => a.toggleAttribute("aria-current", a.hash == "#" + (PAGES[p] ? p : x ? "map" : "home"))); scrollTo(0, 0); p == "lesson" ? lesson(+x) : p == "final" && x >= 1 && x <= 7 ? final(+x) : (PAGES[p] || PAGES.home)[1](); };
+addEventListener("hashchange", route);
+document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (a && a.hash == location.hash) { e.preventDefault(); route(); } });
+const snd = document.getElementById("snd"), sl = () => snd.textContent = d.mute ? "צלילים כבויים" : "צלילים פועלים"; sl(); snd.onclick = () => { d.mute = d.mute ? 0 : 1; sl(); save(); tone(660); };
+route();
+use("sample").then(x => { C.sample = x; if (x && location.hash == "#chat" && !$("#cf")) chat(); });
+use("tts").then(x => { C.tts = x; x?.onState(e => stopB.hidden = e.state == "idle"); });
+Promise.all([use("db"), use("user")]).then(async ([b, u]) => { if (!b || !u) return; const ref = b.doc("data/users/" + await u.id() + "/progress"), s = await ref.get(); if (s.metadata?.fromCache) return; if (s.exists) { const c = JSON.parse(s.data().json); if (c.ts > (d.ts || 0)) { d = { ...d, ...c }; put(); sl(); if (/^#?(home|map)?$/.test(location.hash)) route(); } } cloud = ref; if (d.ts) save(); }).catch(() => {});
+}
+</script></body></html>

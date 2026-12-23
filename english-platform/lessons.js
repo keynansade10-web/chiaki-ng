@@ -2,6 +2,104 @@
 // ">" dialogue line, "c" choice: prompt|answer|why|wrong;wrong, "b" build and "t" translate: Hebrew|English / alternative|why, "l" dictation|why, "~" homework.
 // Progress is stored by position: add new lessons at the END of this file.
 const LESSONS_TEXT = String.raw`
+#1|New York|Present Simple: החיים שלך|הרגלים ועובדות: פועל בסיס. עם he/she/it מוסיפים s. שאלה: Do/Does. שלילה: don't/doesn't, ואז הפועל בלי s.
+=I work with computers.|אני עובד עם מחשבים.
+=She doesn't live here.|היא לא גרה כאן.
++hang out|הֶנג אָאוט|לבלות
++usually|יוּז'וּאָלי|בדרך כלל
++neighborhood|נֵייבֶּרהוּד|שכונה
+!What do you do? = במה אתה עובד. נשמע בדיבור: Whaddaya do?
+>Hey, I'm Mike. What do you do?
+>I work with computers. How about you?
+>I'm a nurse. I live in this neighborhood.
+c She ___ in Brooklyn.|lives|she מקבלת s|live;living
+b איפה אתה גר?|Where do you live?|מילת שאלה + do + נושא + פועל
+t הוא לא עובד כאן|He doesn't work here|אחרי doesn't הפועל בלי s
+l I usually hang out with my friends.|usually לפני הפועל
+c ___ he like pizza?|Does|he מקבל Does|Do;Is
+~כתוב 5 משפטים על היום שלך ואמור אותם בקול.
+#1|Philadelphia|Present Continuous: מה קורה עכשיו|am/is/are + פועל עם ing: דבר שקורה עכשיו או תוכנית קרובה. פועלי מצב כמו know, want, like נשארים בדרך כלל ב-Simple.
+=I'm looking for my phone.|אני מחפש את הטלפון שלי.
+=We're meeting tonight.|אנחנו נפגשים הערב.
++look for|לוּק פוֹר|לחפש
++right now|רַייט נָאוּ|ממש עכשיו
++be on my way|אוֹן מַיי וֵויי|להיות בדרך
+!What's up? הוא ברכה חברית. עונים: Not much, you?
+>What are you doing right now?
+>I'm on my way. Are you waiting?
+>Yeah, I'm looking for a table.
+c I ___ waiting for you.|am|I + am|is;do
+b מה אתה עושה עכשיו?|What are you doing right now?|are לפני הנושא
+t אני מחפש את המפתחות שלי|I'm looking for my keys|look for = לחפש
+l I'm on my way.|בדיבור נשמע מחובר: onmyway
+c I ___ the answer.|know|know הוא פועל מצב|am knowing;knowing
+~תאר בקול במשך דקה מה קורה סביבך.
+#1|Chicago|Past Simple: מה עשית|עבר שהסתיים: ed או צורה מיוחדת (go/went, see/saw). שאלה ושלילה: did/didn't + פועל בסיס.
+=I went to a party.|הלכתי למסיבה.
+=I didn't see your text.|לא ראיתי את ההודעה שלך.
++text|טֶקסט|הודעה
++last night|לַאסט נַייט|אתמול בלילה
++have a blast|הֶב אַ בְּלַאסט|ליהנות מאוד
+!How was your weekend? שאלת small talk נפוצה ביום שני. didja = did you.
+>How was your weekend?
+>I went to a party. I had a blast!
+>Nice! Did you meet anyone?
+c We ___ a movie last night.|saw|see הופך ל-saw|see;seen
+b מה עשית אתמול בלילה?|What did you do last night?|did + פועל בסיס
+t לא הלכתי לעבודה אתמול|I didn't go to work yesterday|אחרי didn't בא go, לא went
+l Did you have fun last night?|did you נשמע didja
+c Did you ___ him?|call|אחרי did פועל בסיס|called;calling
+~ספר בקול על סוף השבוע שלך ב-5 משפטים.
+#1|Denver|עתיד: gonna ו-will|going to: תוכנית. will: החלטה ברגע זה או הבטחה. gonna בדיבור בלבד ולפני פועל; במייל רשמי כותבים going to.
+=I'm gonna move to the US.|אני הולך לעבור לארה"ב.
+=I'll help you.|אני אעזור לך.
++gonna|גָאנָה|הולך ל-
++wanna|ווֹנָה|רוצה ל-
++figure out|פִיגיֶר אָאוט|להבין, למצוא פתרון
+!I'm down = אני בעניין. מתאים לחברים, לא למייל לבוס.
+>You wanna grab food tonight?
+>I'm down. What time?
+>I'll text you at six.
+c The phone is ringing. I ___ get it!|will|החלטה ברגע זה|did;am
+b מה אתה הולך לעשות מחר?|What are you going to do tomorrow?|are + you + going to
+t אני הולך לקנות מחשב חדש|I'm going to buy a new computer / I'm gonna buy a new computer|am + going to + פועל
+l I'm gonna figure it out.|going to מתקצר ל-gonna
+c במייל רשמי כותבים:|I am going to attend.|gonna לא רשמי|I'm gonna attend.;I gonna attend.
+~אמור 5 תוכניות לשנה הקרובה עם gonna.
+#2|Las Vegas|הזמנת אוכל וקניות|Can I get ופשוט I'll have הן הדרכים הטבעיות להזמין. I want נשמע ישיר מדי.
+=Can I get a coffee, please?|אפשר קפה בבקשה?
+=I'm just looking, thanks.|אני רק מסתכל, תודה.
++check|צֶ'ק|חשבון במסעדה
++to go|טוּ גוֹאוּ|לקחת
++receipt|רִיסִיט|קבלה
+!For here or to go? נאמר מהר מאוד. במסעדה עם מלצר נהוג להשאיר טיפ, לרוב כ-18 עד 20 אחוז.
+>Hi, what can I get you?
+>Can I get a burger, please?
+>For here or to go?
+>To go, thanks.
+c הדרך הטבעית להזמין:|Can I get a coffee?|מנומס וטבעי|Give me coffee.;I want coffee now.
+b אפשר לקבל את החשבון בבקשה?|Can we get the check please?|check = חשבון
+t אני רק מסתכל, תודה|I'm just looking thanks / I'm just looking thank you|just = רק
+l For here or to go?|or נשמע er
+c The p in 'receipt' is ___.|silent|לא מבטאים את ה-p|loud
+~שחק בקול את שני הצדדים בהזמנה במסעדה.
+#5|San Francisco|לדבר על טכנולוגיה ו-AI|מסבירים פרויקט פשוט: I'm building... It helps people... It runs on... כך מתחילה שיחה עם מפתחים.
+=I'm building an app that uses AI.|אני בונה אפליקציה שמשתמשת ב-AI.
+=The server is down.|השרת נפל.
++server|סֶרוֶור|שרת
++set up|סֶט אַפּ|להקים, להגדיר
++bug|בַּאג|תקלה בקוד
+!The server went down = השרת הפסיק לעבוד. It's kinda slow = הוא קצת איטי.
+>What are you working on?
+>I'm building an AI app.
+>Cool! What does it do?
+>It helps people learn English.
+c The site doesn't work. The server is ___.|down|down = לא פעיל|under;low
+b על מה אתה עובד?|What are you working on?|work on, המילה on בסוף
+t אני צריך להגדיר את השרת|I need to set up the server / I need to set the server up|set up = להגדיר
+l It helps people learn English.|helps עם s
+c It ___ on a cloud server.|runs|it מקבל s|run;running
+~הסבר בקול פרויקט שלך במשך דקה.
 #1|Boston|To be, there is וסדר המשפט|באנגלית חייבים נושא ופועל: "קר" הוא It's cold. יש = there is ליחיד, there are לרבים. שאלה: הופכים את הסדר, Are you ready?
 =It's cold today.|קר היום.
 =There are two bedrooms.|יש שני חדרי שינה.
@@ -673,3 +771,110 @@ t פעם הייתי מתרגם הכול|I used to translate everything|used to +
 l I've come a long way.|ובצדק
 ~דבר 5 דקות ברצף על המסע שלך באנגלית. הקלט ושמור להשוואה.
 `;
+
+// Teaching order (by lesson position) with the city of each stop: a real route, from Boston to Honolulu.
+const ROUTE = `6 Boston,0 New York,1 Philadelphia,2 Baltimore,3 Washington,7 Richmond,8 Charlotte,12 Atlanta,9 Orlando,10 Miami,4 New Orleans,11 Nashville,14 Chicago,13 Detroit,15 Milwaukee,16 Minneapolis,17 Omaha,18 Kansas City,19 Seattle,20 Portland,24 Los Angeles,21 San Diego,23 Phoenix,22 Santa Fe,25 Salt Lake City,5 San Francisco,26 San Jose,27 Las Vegas,28 Denver,29 Boulder,30 Houston,31 Dallas,32 San Antonio,33 Austin,34 Memphis,35 Louisville,36 Cincinnati,38 Pittsburgh,37 Cleveland,39 Buffalo,40 Honolulu`;
+
+// Words that did not appear inside their own lesson: a sentence that ties each one to the topic.
+const CONTEXT = `look for|I'm looking for my keys.|אני מחפש את המפתחות שלי.
+receipt|Can I get a receipt, please?|אפשר קבלה בבקשה?
+be into|I'm really into music.|אני ממש בעניין של מוזיקה.
+since|I've been here since 2023.|אני כאן מאז 2023.
+end up|We ended up staying home.|בסוף נשארנו בבית.
+mess with|Relax, I'm just messing with you.|תירגע, אני סתם צוחק איתך.
+put off|Stop putting it off and call him!|תפסיק לדחות את זה ותתקשר אליו!
+shoulda|I shoulda called you.|הייתי צריך להתקשר אליך.
+whatever|Order whatever you want.|תזמין מה שאתה רוצה.
+deploy|We deployed the new version last night.|העלינו את הגרסה החדשה אתמול בלילה.
+make up|AI sometimes makes things up.|בינה מלאכותית ממציאה דברים לפעמים.
+ground|The green wire is the ground.|החוט הירוק הוא ההארקה.
+lease|I signed a one-year lease.|חתמתי על חוזה לשנה.
+heads up|Just a heads up, I'll be late tomorrow.|רק שתדע מראש, אני אאחר מחר.
+experience|I have five years of experience.|יש לי חמש שנות ניסיון.
+lead|I led a small project last year.|הובלתי פרויקט קטן בשנה שעברה.
+subtle|It's a subtle difference.|זה הבדל עדין.
+blunt|Sorry to be blunt, but the plan won't work.|סליחה על הישירות, אבל התוכנית לא תעבוד.
+get used to|I'm getting used to the weather.|אני מתרגל למזג האוויר.
+be on my way|I'm on my way. See you in ten minutes!|אני בדרך. נתראה בעוד עשר דקות!
+have a blast|We had a blast at the party last night.|נהנינו בטירוף במסיבה אתמול.
+figure out|I'm gonna figure it out tomorrow.|אני אבין את זה מחר.
+bug|I found a bug in the app.|מצאתי באג באפליקציה.
+move here|I moved here last month.|עברתי לכאן בחודש שעבר.
+grow up|I grew up in a big family.|גדלתי במשפחה גדולה.
+roommate|My roommate is like a brother to me.|השותף שלי לדירה הוא כמו אח בשבילי.
+catch up|Let's grab a coffee and catch up.|בוא נשתה קפה ונתעדכן.
+so far|I've visited three states so far.|ביקרתי בשלוש מדינות עד עכשיו.
+suddenly|I was driving when suddenly the car stopped.|נהגתי כשפתאום המכונית נעצרה.
+go out|We were eating when the lights went out.|אכלנו כשהאורות כבו.
+had better|You'd better hurry, or you'll miss the train.|כדאי מאוד שתמהר, אחרת תפספס את הרכבת.
+probably|I should probably go home.|כנראה כדאי שאלך הביתה.
+worse|The traffic is worse than yesterday.|הפקקים גרועים יותר מאתמול.
+in case|Take my number in case you need help.|קח את המספר שלי למקרה שתצטרך עזרה.
+afford|I'd buy it if I could afford it.|הייתי קונה את זה אם הייתי יכול להרשות לעצמי.
+hilarious|That joke was hilarious!|הבדיחה הזאת הייתה קורעת!
+piece of cake|Don't worry, it's a piece of cake.|אל תדאג, זה קלי קלות.
+pick up|Can you pick me up at the airport?|אתה יכול לאסוף אותי משדה התעופה?
+run into|I ran into an old friend at the store.|נתקלתי בחבר ותיק בחנות.
+call off|They called off the game because of the rain.|ביטלו את המשחק בגלל הגשם.
+you know what I mean|It's fun but tiring, you know what I mean?|זה כיף אבל מעייף, אתה מבין למה אני מתכוון?
+sort of|It's sort of like a phone, but bigger.|זה בערך כמו טלפון, רק גדול יותר.
+feature|We're shipping a new feature today.|אנחנו משחררים היום יכולת חדשה.
+workaround|I don't have a fix yet, but there's a workaround.|עוד אין לי תיקון, אבל יש מעקף.
+prompt|A clear prompt gives you a better answer.|הנחיה ברורה נותנת תשובה טובה יותר.
+raise money|They raised money for their startup.|הם גייסו כסף לסטארטאפ שלהם.
+user|We have two hundred users so far.|יש לנו מאתיים משתמשים עד עכשיו.
+landlord|My landlord fixed the sink the same day.|בעל הבית תיקן את הכיור באותו יום.
+checking account|I'd like to open a checking account.|הייתי רוצה לפתוח חשבון עובר ושב.
+fee|Is there a monthly fee?|יש עמלה חודשית?
+prescription|The doctor gave me a prescription.|הרופא נתן לי מרשם.
+follow up|I'll follow up with you on Monday.|אחזור אליך בנושא ביום שני.
+strength|My biggest strength is solving problems.|החוזקה הכי גדולה שלי היא פתרון בעיות.
+salary range|What's the salary range for this job?|מה טווח השכר למשרה הזאת?
+trade-off|There's a trade-off between speed and quality.|יש פשרה בין מהירות לאיכות.
+compelling|She made a compelling argument.|היא הציגה טיעון משכנע.
+boil down to|It all boils down to money.|הכול מסתכם בכסף.
+pushback|We got some pushback from the team.|קיבלנו קצת התנגדות מהצוות.
+on the same page|I'm glad we're on the same page.|אני שמח שאנחנו מתואמים.`;
+
+// Hebrew for every dialogue line: lesson position, then the lines in order.
+const DIALOGUE_HE = `0|היי, אני מייק. במה אתה עובד?|אני עובד עם מחשבים. ומה איתך?|אני אח בבית חולים. אני גר בשכונה הזאת.
+1|מה אתה עושה עכשיו?|אני בדרך. אתה מחכה?|כן, אני מחפש שולחן.
+2|איך היה סוף השבוע שלך?|הלכתי למסיבה. נהניתי בטירוף!|יפה! הכרת מישהו?
+3|רוצה לתפוס משהו לאכול הערב?|אני בעניין. באיזו שעה?|אכתוב לך בשש.
+4|היי, מה אפשר להביא לך?|אפשר המבורגר בבקשה?|לשבת או לקחת?|לקחת, תודה.
+5|על מה אתה עובד?|אני בונה אפליקציית AI.|מגניב! מה היא עושה?|היא עוזרת לאנשים ללמוד אנגלית.
+6|יש בית קפה קרוב לכאן?|כן, יש כמה מקומות ברחוב הזה.|הם פתוחים עכשיו?|בעצם, היום יום ראשון. הם סגורים.
+7|אתה מתאמן?|כן, יום כן יום לא. האמת שאני הולך עכשיו לחדר הכושר.|כמה זמן לוקח להגיע לשם?|איזה עשר דקות. רוצה לבוא?
+8|היי, נראה לי שעוד לא נפגשנו. אני שרה.|היי, אני קינן. נעים להכיר.|מאיפה אתה?|אני במקור מישראל. בדיוק עברתי לכאן. ומה איתך?
+9|יש לך אחים או אחיות?|כן, יש לי אח גדול. אנחנו ממש קרובים.|איך הוא?|הוא סופר מצחיק. אנחנו מסתדרים מצוין.
+10|היי, אתה פנוי ביום שישי?|הייתי שמח, אבל אני לא יכול. נדחה לפעם אחרת?|בטח. מה עם יום ראשון?|יום ראשון נשמע טוב. נגיד בצהריים.
+11|בכנות, אני מרגיש שהסרט הזה מוערך יתר על המידה.|באמת? אני אהבתי אותו!|אני מבין את הנקודה שלך, אבל הוא היה ארוך מדי.|אוקיי, עם זה אני מסכים.
+12|מזג אוויר משוגע, אה?|נכון? אז איך אתה מכיר את מייק?|אנחנו עובדים יחד. ומה איתך?|למדנו יחד בבית הספר. בדיוק התעדכנו.
+13|היית פעם בדטרויט?|לא, אף פעם לא הייתי שם. ואתה?|כן, נסעתי בשנה שעברה. אהבתי מאוד.|כמה זמן אתה כבר גר כאן?
+14|לא תאמין מה קרה אתמול בלילה.|מה?|נהגתי הביתה כשהמכונית שלי פשוט נעצרה.|אין מצב! מה עשית?|בסוף הלכתי שעה ברגל.
+15|אני חייב ללכת. אני צריך לעבוד מוקדם מחר.|אתה עוד לא חייב ללכת, נכון?|כדאי. אולי אפספס את הרכבת.|אוקיי, תכתוב לי כשתגיע הביתה.
+16|איזה טלפון כדאי לי לקנות?|זה הרבה יותר טוב, אבל הוא יקר יותר.|זה שווה את זה?|בכנות, הזול יותר טוב פחות או יותר באותה מידה.
+17|אם היה לי יותר כסף, הייתי מתפטר מהעבודה.|מה היית עושה?|הייתי פותח חברה. ומה איתך?|הייתי מטייל, אלא אם כן היית נותן לי עבודה!
+18|אתה בסדר? אתה נראה לחוץ.|כן, אני פשוט מוצף. הלפטופ שלי קורס כל הזמן.|מבאס. אתה רוצה עזרה?|זה יהיה נהדר, כי אין לי מושג מה לעשות.
+19|אז הלכנו לאיבוד לשלוש שעות.|זה מזכיר לי את הטיול שלנו לסיאטל!|אה, סליחה, תמשיך.|לא, לא, אתה תגיד. אני רוצה לשמוע את זה.
+20|הרגע הפלתי את הקפה על הלפטופ.|וואו. יום שני שלך הולך נהדר.|כן, היום הכי טוב בעולם.|אני צוחק! אתה צריך מגבת?
+21|רוצה עוד משולש?|אני בסדר, תודה. אני קצת בלי כסף השבוע, דרך אגב.|טעות שלי, הייתי צריך לבחור מקום זול יותר.|לא, המקום הזה אחלה!
+22|אתה בא איתנו לסן דייגו?|אני מתלבט. זה יקר?|לא ממש. תכתוב לי כשתחליט.|אעשה את זה. טוב, אני עייף. בוא נסיים להיום.
+23|נחש במי נתקלתי היום?|במי?|במייק! הוא אמר שביטלו את המסיבה.|אוי לא. אתה עדיין יכול לאסוף אותי בשש?
+24|מה אתם הולכים לעשות הערב?|לא יודע. היינו צריכים לקבוע תוכניות.|תן לי להתקשר לסם. הוא טוב יותר בזה.|אוקיי, תודיע לי מה הוא אומר.
+25|מה הסרט האהוב עליך?|הממ, שאלה טובה. תן לי לחשוב.|קח את הזמן.|זה ההוא עם ה... מה המילה... הדבר המסתובב בסוף.
+26|האפליקציה קורסת כשאני מתחבר.|מוזר. אצלי זה עובד.|קלאסי. ציפיתי לראות את דף הבית.|אוקיי, אעלה תיקון. תוכל לעבור עליו?
+27|למה האתר היה למטה?|הייתה השבתה בענן.|אז ה-API לא הצליח לטפל בבקשות?|בעיקרון, כן. עכשיו הכול עובד.
+28|בניתי סוכן AI מאפס.|מגניב. מה הוא עושה?|הוא קורא את המיילים שלי וכותב תשובות.|הוא ממציא דברים לפעמים?|לפעמים, אז אני בודק הכול לפני שאני שולח.
+29|אז מה הסטארטאפ שלך עושה?|אנחנו עוזרים לצוותים קטנים לחסוך זמן על ידי אוטומציה של דוחות.|מת על זה. אתם מגייסים כסף?|עוד לא. בדיוק השקנו, אבל הכסף לא ייגמר לנו בקרוב.
+30|השקע במטבח לא עובד.|בדקת את המפסק?|כן, הוא קופץ כל הזמן.|כבה את החשמל. אולי יש חוט רופף.
+31|היי, אני מתקשר לגבי הדירה. היא עדיין פנויה?|כן. היא אלף וחמש מאות לחודש.|החשבונות כלולים?|רק מים. הפיקדון הוא שכירות של חודש.|אפשר לבוא לראות אותה מחר?
+32|תודה שהתקשרת. איך אפשר לעזור?|יש חיוב שאני לא מזהה.|אני מצטער על כך. תוכל לאמת את השם שלך?|בטח. אפשר לקבל החזר?|כן, זה ייקח שלושה עד חמישה ימים.
+33|הייתי רוצה לקבוע תור.|מה קורה?|יש לי חום מיום שני.|אוקיי. יש לך ביטוח?|כן. אתם מקבלים את זה?
+34|סליחה, איך מגיעים לקניון?|קח את האוטובוס ורד ברחוב פיין.|זה רחוק?|לא, איזה עשר דקות. דרך אגב, הכול במבצע היום.
+35|עדכון קצר: סיימתי את העיצוב, אבל אני תקוע עם ההתחברות.|רוצה שאציץ?|זה יהיה נהדר. המועד האחרון הוא יום שישי.|אוקיי. נתעדכן מחר.
+36|אז, ספר לי על עצמך.|אני עובד עם מחשבים, ואני בונה כלי AI.|ספר לי על בעיה שפתרת.|השרת שלנו קרס כל הזמן, אז מצאתי את הבאג ותיקנתי אותו.
+37|אני חושב ש-AI ייצור יותר עבודות משיהרוס.|אני מסכים במידה מסוימת. עם זאת, יהיו אנשים שיישארו מאחור.|מקובל, אבל זה נכון לכל טכנולוגיה.|בטח, אבל המהירות היא מה שמדאיג אותי.
+38|מה דעתך על התוכנית?|אני כן אוהב אותה. מה שמפריע לי הוא התזמון.|זה לא?|אולי אני טועה, אבל זה נראה קצת חפוז.
+39|בדיעבד, היינו צריכים לבדוק את זה יותר.|אם היינו בודקים, היינו מוצאים את הבאג.|רק להבהיר, אנחנו דוחים את ההשקה?|כן. זה מסתכם באיכות.
+40|איך החיים בארצות הברית?|אני עדיין מתרגל, אבל אני אוהב את זה.|דרך אגב, האנגלית שלך מצוינת.|תודה! פעם הייתי מתרגם הכול בראש. עברתי דרך ארוכה.`;
